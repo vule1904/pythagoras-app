@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#12141a" />
-  <title>Pythagoras — Luận giải sâu</title>
+  <title>Pythagoras — Mốc Năm Cá Nhân</title>
   <style>
     :root{
       --bg:#12141a; --surface:#181c24; --tile:#1e2430;
@@ -13,7 +13,7 @@
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,sans-serif}
-    .wrap{max-width:820px;margin:0 auto;padding:24px 16px 72px}
+    .wrap{max-width:860px;margin:0 auto;padding:24px 16px 72px}
     h1{font-size:21px;margin:0 0 4px;font-weight:600}
     .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
@@ -23,10 +23,11 @@
     input{background:var(--tile);color:var(--text);padding:10px 12px}
     button{background:var(--accent);color:#12141a;font-weight:600;padding:10px 16px;cursor:pointer}
     button.ghost{background:var(--tile);color:var(--text);font-weight:500}
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
     .kpi{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:12px}
     .kpi b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
     .kpi span{font-size:12px;color:var(--muted)}
+    .kpi small{display:block;font-size:11px;color:#dce2ec;margin-top:4px}
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px}
     .cell{background:var(--tile);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-variant-numeric:tabular-nums}
     .cell .n{font-size:18px;font-weight:700}
@@ -44,18 +45,23 @@
     .cycle{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:10px}
     .yr{background:var(--tile);border:1px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
     .yr.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+    .yr small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
     .section{border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0}
     .section .ref{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-bottom:4px}
     .section p{margin:4px 0;color:#dce2ec}
     .hist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .chip{background:var(--tile);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer}
     .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums}
+    th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+    th{color:var(--muted);font-weight:600}
+    tr.now td{color:var(--accent);font-weight:600}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Pythagoras — Luận giải sâu</h1>
-    <p class="sub">Khung tham chiếu TS. David A. Phillips · Phân tích nhiều lớp · Bám căn cứ, không suy diễn</p>
+    <h1>Pythagoras — Mốc Năm Cá Nhân</h1>
+    <p class="sub">Khung tham chiếu TS. David A. Phillips · Bảng mốc 10/13 tháng cho Năm cá nhân</p>
 
     <div class="card">
       <div class="row">
@@ -86,6 +92,30 @@ const $ = (s) => document.querySelector(s);
 const sumDigits = (str) => [...String(str)].filter((c) => /\d/.test(c)).reduce((a, b) => a + Number(b), 0);
 const reduce1 = (n) => { while (n > 9) n = sumDigits(n); return n; };
 const reducePin = (n) => { while (n > 9 && ![10, 11].includes(n)) n = sumDigits(n); return n === 10 ? 1 : n; };
+
+// Bảng mốc năm cá nhân theo ảnh tham chiếu
+const PY_SCHEDULE = {
+  1: { start: "1/10", startOffset: -1, end: "31/10", endOffset: 0, label: "1/10 (của PY9)", endLabel: "31/10 (của PY1)", months: 13 },
+  2: { start: "1/11", startOffset: 0,  end: "31/8",  endOffset: 0, label: "1/11 (của PY1)", endLabel: "31/8 (của PY2)",  months: 10 },
+  3: { start: "1/9",  startOffset: -1, end: "30/9",  endOffset: 0, label: "1/9 (của PY2)",  endLabel: "30/9 (của PY3)",  months: 13 },
+  4: { start: "1/10", startOffset: -1, end: "31/10", endOffset: 0, label: "1/10 (của PY3)", endLabel: "31/10 (của PY4)", months: 13 },
+  5: { start: "1/11", startOffset: 0,  end: "31/8",  endOffset: 0, label: "1/11 (của PY4)", endLabel: "31/8 (của PY5)",  months: 10 },
+  6: { start: "1/9",  startOffset: -1, end: "30/9",  endOffset: 0, label: "1/9 (của PY5)",  endLabel: "30/9 (của PY6)",  months: 13 },
+  7: { start: "1/10", startOffset: -1, end: "31/7",  endOffset: 0, label: "1/10 (của PY6)", endLabel: "31/7 (của PY7)",  months: 10 },
+  8: { start: "1/8",  startOffset: -1, end: "31/8",  endOffset: 0, label: "1/8 (của PY7)",  endLabel: "31/8 (của PY8)",  months: 13 },
+  9: { start: "1/9",  startOffset: -1, end: "30/9",  endOffset: 0, label: "1/9 (của PY8)",  endLabel: "30/9 (của PY9)",  months: 13 }
+};
+
+function getPyWindow(py, refY) {
+  const s = PY_SCHEDULE[py];
+  const startYear = refY + s.startOffset;
+  const endYear = refY + s.endOffset;
+  return {
+    ...s,
+    startDate: `${s.start}/${startYear}`,
+    endDate: `${s.end}/${endYear}`
+  };
+}
 
 function calcRulingNumber(y, m, d) {
   const total = sumDigits(`${d}${m}${y}`);
@@ -138,143 +168,68 @@ function calcCycles(y, m, d, refY) {
   const personalDay = reduce1(personalMonth + uDay);
   const years = Array.from({ length: 9 }, (_, i) => {
     const yr = refY - 4 + i;
-    return { yr, val: reduce1(uDay + uMonth + reduce1(yr)), now: yr === refY };
+    const val = reduce1(uDay + uMonth + reduce1(yr));
+    return { yr, val, now: yr === refY, win: getPyWindow(val, yr) };
   });
   return { personalYear, personalMonth, personalDay, years };
 }
 
 const KB = {
   ruling: {
-    2: {
-      core: "Trọng tâm nằm ở sự kết nối, lắng nghe, phối hợp và giữ nhịp cân bằng giữa các bên.",
-      behavior: "Thường đọc được sắc thái cảm xúc trước khi người khác nói thẳng; hợp làm cầu nối, điều phối hoặc vận hành hậu cần.",
-      risk: "Dễ cả nể, ngại làm mất lòng nên nhận phần thiệt về mình; khi bị dồn ép lâu ngày có thể bùng phát âm ỉ.",
-      action: "Chốt ranh giới rõ từ đầu (ai chịu trách nhiệm gì, hạn chót ra sao) thay vì cố gồng giữ hòa khí."
-    },
-    3: {
-      core: "Trọng tâm nằm ở tư duy nhanh, khả năng diễn đạt, liên kết ý tưởng và tạo lực đẩy tinh thần.",
-      behavior: "Học nhanh, viết/nói có sức bật, dễ nhìn ra góc tiếp cận mới trong bối cảnh quen thuộc.",
-      risk: "Dễ tán lực nếu mở quá nhiều hướng cùng lúc hoặc nói nhiều hơn khối lượng hoàn thiện thực tế.",
-      action: "Khóa 1 đầu ra đo được theo tuần trước khi mở thêm ý tưởng mới."
-    },
-    4: {
-      core: "Trọng tâm nằm ở kỷ luật, cấu trúc, độ bền và khả năng biến ý tưởng thành quy trình chạy được.",
-      behavior: "Làm việc chắc tay, để ý sai lệch nhỏ, giữ cam kết tốt trong môi trường cần tính ổn định.",
-      risk: "Dễ cứng nhắc, chậm đổi hướng khi thị trường đảo chiều, hoặc tự ôm hết việc vì không tin người khác làm chuẩn.",
-      action: "Tách phần nguyên tắc bất biến khỏi phần có thể thử nghiệm linh hoạt."
-    },
-    5: {
-      core: "Trọng tâm nằm ở trải nghiệm, tính thích ứng, tự do và khả năng xoay xở trước biến động.",
-      behavior: "Không ngại đổi môi trường, bắt nhịp nhanh với công cụ/cách làm mới, hợp các pha mở rộng hoặc xử lý khủng hoảng.",
-      risk: "Dễ chán khi vào giai đoạn lặp lại, dễ đổi ý giữa chừng nếu thiếu neo mục tiêu dài hạn.",
-      action: "Giữ khung kỷ luật tối thiểu ở 1–2 việc cốt lõi, phần còn lại cho phép linh hoạt."
-    },
-    6: {
-      core: "Trọng tâm nằm ở trách nhiệm, chăm sóc, thẩm mỹ và giữ sự chỉnh chu cho tập thể/gia đình.",
-      behavior: "Có xu hướng lo xa cho người xung quanh, nhạy với chất lượng hoàn thiện và sự hài hòa không gian sống/làm việc.",
-      risk: "Dễ làm thay người khác rồi sinh tâm lý mệt mỏi, bị hiểu lầm hoặc kiểm soát quá mức.",
-      action: "Phân biệt rõ giữa hỗ trợ có điều kiện và gánh hộ hậu quả."
-    },
-    7: {
-      core: "Trọng tâm nằm ở quan sát, kiểm chứng, chiều sâu chuyên môn và tính độc lập nội tâm.",
-      behavior: "Ít bị cuốn theo đám đông, thích tự bóc tách cơ chế, thường rút ra bài học lớn sau các va chạm thực tế.",
-      risk: "Dễ khép kín, hoài nghi thái quá, chậm chia sẻ nên người khác khó hiểu ý định thật.",
-      action: "Giữ lịch tự học/nghỉ riêng có thời hạn, đồng thời tóm tắt kết luận ngắn gọn khi trao đổi với đội ngũ."
-    },
-    8: {
-      core: "Trọng tâm nằm ở tổ chức, nguồn lực, quyền tự chủ và năng lực chịu áp lực quy mô.",
-      behavior: "Nhìn nhanh bài toán lợi ích–chi phí–nhân sự, hợp vai trò điều hành, thương lượng hoặc xây hệ thống kinh doanh.",
-      risk: "Dễ nặng về thắng–thua, siết quá chặt khiến người xung quanh áp lực, hoặc bỏ quên sức khỏe khi đang đà.",
-      action: "Đo bằng chỉ số hệ thống dài hạn và giao quyền rõ ràng kèm cơ chế kiểm soát."
-    },
-    9: {
-      core: "Trọng tâm nằm ở bức tranh tổng thể, tính bao quát, trách nhiệm xã hội và khả năng khép lại chu kỳ.",
-      behavior: "Dễ đồng cảm với nhiều kiểu người, có xu hướng nhìn vấn đề ở tầng giá trị rộng hơn lợi ích trước mắt.",
-      risk: "Dễ ôm đồm ngoài sức, thất vọng khi thực tế thiếu lý tưởng, hoặc chần chừ chốt dứt điểm.",
-      action: "Quy đổi tầm nhìn lớn thành từng việc nhỏ có người phụ trách và thời hạn rõ."
-    },
-    10: {
-      core: "Mang nền độc lập của số 1 ở mức khuếch đại: tiềm năng bứt phá cao nhưng phụ thuộc mạnh vào cách chọn mũi nhọn.",
-      behavior: "Tự lập sớm, có lực bật rõ khi đứng ở vị trí quyết định hoặc mở hướng đi riêng.",
-      risk: "Dễ phân tán nếu chạy theo quá nhiều cơ hội cùng lúc, hoặc dậm chân tại chỗ nếu thiếu mục tiêu đủ sức ép.",
-      action: "Chọn 1 hướng ưu tiên trong 6–12 tháng, loại bỏ các việc phụ không tạo đòn bẩy."
-    },
-    11: {
-      core: "Nhạy cảm cao với tín hiệu, trực giác mạnh và xu hướng hướng tới chiều sâu giá trị/tinh thần.",
-      behavior: "Thường nắm bắt không khí và ý ngầm rất nhanh; khi giữ được sự tỉnh táo sẽ có sức ảnh hưởng rõ rệt.",
-      risk: "Dễ căng thẳng thần kinh, tự tạo áp lực nội tâm hoặc dao động mạnh trước phản ứng của môi trường.",
-      action: "Neo chặt vào nhịp sinh hoạt cố định, vận động thể chất và các đầu ra thực tế để tránh bị cuốn vào suy nghĩ."
-    },
-    22: {
-      core: "Năng lực dựng khung lớn trên nền thực tế — kết hợp giữa tầm nhìn rộng và khả năng tổ chức triển khai.",
-      behavior: "Khi có đủ nguồn lực và kỷ luật, có thể tạo ra cấu trúc bền hơn mức cá nhân đơn lẻ.",
-      risk: "Rất dễ quá tải, tự áp lực cực lớn hoặc rơi vào trạng thái trì trệ nếu cố làm một mình.",
-      action: "Chia lộ trình thành các mốc nhỏ có thể kiểm chứng, xây đội ngũ bù trừ điểm yếu."
-    }
+    2: { core: "Kết nối, lắng nghe, phối hợp và giữ nhịp cân bằng.", behavior: "Đọc sắc thái cảm xúc tốt, hợp điều phối/hậu cần.", risk: "Dễ cả nể, nhận phần thiệt.", action: "Chốt ranh giới rõ từ đầu." },
+    3: { core: "Tư duy nhanh, diễn đạt, liên kết ý tưởng.", behavior: "Học nhanh, tạo lực đẩy tinh thần.", risk: "Dễ tán lực, nói nhiều hơn làm.", action: "Khóa 1 đầu ra theo tuần." },
+    4: { core: "Kỷ luật, cấu trúc, độ bền và quy trình.", behavior: "Làm chắc tay, giữ cam kết tốt.", risk: "Cứng nhắc, chậm đổi hướng.", action: "Tách nguyên tắc khỏi thử nghiệm." },
+    5: { core: "Trải nghiệm, thích ứng, tự do trước biến động.", behavior: "Xoay xở nhanh, hợp pha mở rộng.", risk: "Dễ chán, thiếu neo dài hạn.", action: "Giữ kỷ luật tối thiểu ở 1–2 việc." },
+    6: { core: "Trách nhiệm, chăm sóc, thẩm mỹ và tập thể.", behavior: "Lo xa, nhạy chất lượng hoàn thiện.", risk: "Làm thay rồi mệt mỏi.", action: "Phân biệt hỗ trợ và gánh hộ." },
+    7: { core: "Quan sát, kiểm chứng, chiều sâu chuyên môn.", behavior: "Ít theo đám đông, bóc tách cơ chế.", risk: "Khép kín, hoài nghi thái quá.", action: "Giữ lịch tự học có thời hạn." },
+    8: { core: "Tổ chức, nguồn lực, tự chủ và chịu áp lực.", behavior: "Nhìn nhanh lợi ích–chi phí–nhân sự.", risk: "Nặng thắng–thua, siết quá chặt.", action: "Đo bằng chỉ số hệ thống, giao quyền." },
+    9: { core: "Bức tranh tổng thể, trách nhiệm và khép chu kỳ.", behavior: "Đồng cảm rộng, nhìn tầng giá trị.", risk: "Ôm đồm ngoài sức.", action: "Quy đổi tầm nhìn thành việc nhỏ." },
+    10: { core: "Độc lập khuếch đại: tiềm năng bứt phá phụ thuộc chọn mũi nhọn.", behavior: "Tự lập sớm, lực bật rõ khi tự quyết.", risk: "Phân tán hoặc dậm chân.", action: "Chọn 1 hướng ưu tiên 6–12 tháng." },
+    11: { core: "Nhạy cảm cao, trực giác mạnh, hướng giá trị sâu.", behavior: "Nắm bắt không khí/ý ngầm nhanh.", risk: "Căng thẳng thần kinh, tự áp lực.", action: "Neo vào sinh hoạt, vận động, đầu ra thực." },
+    22: { core: "Dựng khung lớn trên nền thực tế.", behavior: "Kết hợp tầm nhìn và tổ chức.", risk: "Quá tải hoặc trì trệ nếu làm đơn lẻ.", action: "Chia mốc nhỏ, tìm cộng sự bù trừ." }
   },
   pinnacle: {
-    1: "Đề bài chính: tự lập, mở hướng, dám đứng ra nhận quyết định đầu tiên. Dễ vướng: tự cô lập hoặc thiếu kiên nhẫn với người chậm nhịp.",
-    2: "Đề bài chính: phối hợp, lắng nghe, xây liên minh và giữ nhịp cảm xúc. Dễ vướng: phụ thuộc tâm trạng người khác.",
-    3: "Đề bài chính: giao tiếp, học hỏi, mở rộng mạng lưới và diễn đạt. Dễ vướng: nói nhiều, thiếu chốt hạ.",
-    4: "Đề bài chính: xây nền, chuẩn hóa quy trình, tích lũy thực chất. Dễ vướng: ngại đổi mới hoặc kiệt sức vì ôm việc.",
-    5: "Đề bài chính: dịch chuyển, thử nghiệm, thích ứng với thay đổi. Dễ vướng: bất ổn nếu thiếu kỷ luật nền.",
-    6: "Đề bài chính: trách nhiệm, gia đình, chất lượng sản phẩm/dịch vụ. Dễ vướng: ôm đồm và tự trách.",
-    7: "Đề bài chính: chiều sâu, kiểm chứng, chắt lọc kinh nghiệm. Dễ vướng: thu mình quá mức, bỏ lỡ hỗ trợ.",
-    8: "Đề bài chính: quản trị nguồn lực, quyền tự chủ, quy mô. Dễ vướng: cứng nhắc hoặc đặt nặng tiền bạc hơn sức khỏe.",
-    9: "Đề bài chính: hoàn tất, buông bớt cái cũ, phục vụ cộng đồng. Dễ vướng: hụt hẫng khi chuyển pha.",
-    10: "Đề bài chính: bứt phá cá nhân có chọn lọc. Dễ vướng: dàn trải sức lực.",
-    11: "Đề bài chính: trưởng thành nội tâm, giữ trục trước áp lực. Dễ vướng: quá tải thần kinh."
+    1: "Tự lập, mở hướng, dám đứng ra quyết định.",
+    2: "Phối hợp, lắng nghe, xây liên minh.",
+    3: "Giao tiếp, học hỏi, mở rộng mạng lưới.",
+    4: "Xây nền, chuẩn hóa quy trình, tích lũy.",
+    5: "Dịch chuyển, thử nghiệm, thích ứng.",
+    6: "Trách nhiệm, gia đình, chất lượng sản phẩm.",
+    7: "Chiều sâu, kiểm chứng, chắt lọc kinh nghiệm.",
+    8: "Quản trị nguồn lực, tự chủ, quy mô.",
+    9: "Hoàn tất, buông bớt cái cũ, phục vụ.",
+    10: "Bứt phá cá nhân có chọn lọc.",
+    11: "Trưởng thành nội tâm, giữ trục trước áp lực."
   },
   arrows: {
-    "1-5-9": "Có mũi tên Quyết tâm (1-5-9): bám mục tiêu dai dẳng, khó bị bẻ gãy giữa chừng. Điểm cần canh: phân biệt giữa kiên trì đúng hướng và cố chấp khi số liệu đã báo sai.",
-    "3-5-7": "Có mũi tên Tâm linh (3-5-7): nhạy với tầng trải nghiệm sâu và trực giác, nhưng vẫn cần neo vào kiểm chứng thực tế để không lệch chuẩn.",
-    "3-6-9": "Có mũi tên Trí tuệ (3-6-9): xử lý khái niệm, ghi nhớ và cấu trúc tốt. Điểm cần canh: tránh ở trong đầu quá lâu mà thiếu hành động thực địa.",
-    "2-5-8": "Có mũi tên Cân bằng cảm xúc (2-5-8): giữ được độ mềm dẻo khi giao tiếp, hiểu cả lý lẽ lẫn cảm xúc của người đối diện.",
-    "1-4-7": "Có mũi tên Thực tế (1-4-7): ưu tiên tính khả thi, thao tác rõ ràng và kết quả nhìn thấy được; ít kiên nhẫn với lý thuyết suông.",
-    "1-2-3": "Có mũi tên Kế hoạch (1-2-3): thích dựng trình tự trước khi làm. Điểm cần canh: đừng trì hoãn vì chờ kế hoạch hoàn hảo.",
-    "7-8-9": "Có mũi tên Hoạt động (7-8-9): nhịp làm việc cao, dễ bứt phá khi có môi trường năng động và mục tiêu rõ.",
-    "2-4-6": "Có mũi tên Nhạy bén (2-4-6): quan sát chi tiết và đọc phản ứng người khác nhanh."
+    "1-5-9": "Quyết tâm: bám mục tiêu dai dẳng; tránh cố chấp khi số liệu sai.",
+    "3-5-7": "Tâm linh: nhạy trải nghiệm sâu; cần neo kiểm chứng thực tế.",
+    "3-6-9": "Trí tuệ: xử lý khái niệm tốt; tránh ở trong đầu quá lâu.",
+    "2-5-8": "Cân bằng cảm xúc: giữ độ mềm dẻo khi giao tiếp.",
+    "1-4-7": "Thực tế: ưu tiên tính khả thi và kết quả nhìn thấy.",
+    "1-2-3": "Kế hoạch: thích dựng trình tự; tránh trì hoãn chờ hoàn hảo.",
+    "7-8-9": "Hoạt động: nhịp làm việc cao, dễ bứt phá.",
+    "2-4-6": "Nhạy bén: quan sát chi tiết và đọc phản ứng nhanh."
   },
   missingArrows: {
-    "1-5-9": "Trống 1-5-9 (Dễ chần chừ/đứt quãng): dễ chậm ở khâu khởi động hoặc bỏ dở khi mất hứng. Cách bù: chia nhỏ bước làm và khóa lịch cố định.",
-    "3-5-7": "Trống 3-5-7 (Hoài nghi): thiên về bằng chứng rõ ràng, ít tin lời hứa suông. Cách bù: giữ tư duy mở có kiểm soát qua thử nghiệm nhỏ.",
-    "3-6-9": "Trống 3-6-9 (Dễ quên chi tiết): không nên dựa vào trí nhớ thuần túy. Cách bù: chuẩn hóa checklist, ghi chú và lịch nhắc.",
-    "2-5-8": "Trống 2-5-8 (Nhạy với tác động): dễ bị lời nói/thái độ làm xao động. Cách bù: tách phản hồi công việc khỏi giá trị bản thân.",
-    "1-4-7": "Trống 1-4-7 (Thiếu trật tự cố định): dễ làm theo cảm hứng. Cách bù: tạo khung giờ và quy trình tối thiểu cho việc lặp lại.",
-    "1-2-3": "Trống 1-2-3 (Thiếu kế hoạch dài): hay làm trước rồi chỉnh sau. Cách bù: dành 5–10 phút phác đầu ra trước khi bắt tay.",
-    "7-8-9": "Trống 7-8-9 (Chậm kích hoạt): dễ ngại mở màn nếu thiếu lực kéo bên ngoài. Cách bù: đặt mốc báo cáo định kỳ với người đồng hành."
-  },
-  repeats: {
-    1: { 2: "2 số 1: cân bằng khá tốt giữa nói và nghe, diễn đạt rõ ràng.", 3: "3 số 1: biên độ dao động lớn (có thể rất quyết đoán hoặc rất khép), cần tiết chế nhịp." },
-    2: { 2: "2 số 2: nhạy cảm xúc cao, dễ nắm bắt tâm lý người khác." },
-    3: { 2: "2 số 3: tư duy nhanh, nhiều ý tưởng; cần lọc bớt để tránh loãng." },
-    4: { 2: "2 số 4: tính kỷ luật và bám chuẩn rất mạnh." },
-    5: { 2: "2 số 5: nhu cầu tự do và đổi mới cao." },
-    7: { 2: "2 số 7: xu hướng học sâu qua trải nghiệm thực tế và tự chiêm nghiệm." },
-    8: { 2: "2 số 8: thiên về tự chủ, tính toán nguồn lực và kiểm soát." },
-    9: { 2: "2 số 9: dễ lý tưởng hóa; cần gắn vào bài toán thực tế." }
+    "1-5-9": "Trống 1-5-9: dễ chần chừ; chia nhỏ bước làm và khóa lịch.",
+    "3-5-7": "Trống 3-5-7: hoài nghi; kiểm chứng qua thử nghiệm nhỏ.",
+    "3-6-9": "Trống 3-6-9: dễ quên chi tiết; dùng checklist & lịch nhắc.",
+    "2-5-8": "Trống 2-5-8: nhạy tác động; tách phản hồi việc khỏi bản thân.",
+    "1-4-7": "Trống 1-4-7: thiếu trật tự cố định; tạo khung giờ tối thiểu.",
+    "1-2-3": "Trống 1-2-3: thiếu kế hoạch dài; phác đầu ra 5–10 phút.",
+    "7-8-9": "Trống 7-8-9: chậm kích hoạt; đặt mốc báo cáo định kỳ."
   },
   personalYear: {
-    1: "Năm cá nhân 1 (Mở chu kỳ): hợp khởi động, thử nghiệm có giới hạn, xác lập hướng đi mới; chưa phải lúc dàn trải lớn.",
-    2: "Năm cá nhân 2 (Tích lũy & phối hợp): nhịp chậm hơn, hợp củng cố quan hệ, đàm phán và chuẩn bị nền.",
-    3: "Năm cá nhân 3 (Mở rộng & kết nối): hợp học kỹ năng mới, truyền thông, mở rộng tệp tiếp xúc; tránh ôm đồm.",
-    4: "Năm cá nhân 4 (Siết nền & kiểm tra): hợp rà soát chi phí, quy trình, pháp lý, sức khỏe; hạn chế mở rộng nóng.",
-    5: "Năm cá nhân 5 (Biến động & thích ứng): dễ có thay đổi môi trường/cơ hội; giữ kỷ luật tối thiểu trước quyết định nhanh.",
-    6: "Năm cá nhân 6 (Trách nhiệm & hoàn thiện): hợp chăm chút sản phẩm/dự án hiện có, gia đình và uy tín dịch vụ.",
-    7: "Năm cá nhân 7 (Thu gọn & đánh giá): hợp kiểm chứng lại những gì đã làm, nghỉ phục hồi; tránh vay/cam kết mạo hiểm.",
-    8: "Năm cá nhân 8 (Quản trị & bứt phá): hợp đẩy mạnh năng lực tự chủ, cấu trúc tài chính; vẫn phải tính biên an toàn.",
-    9: "Năm cá nhân 9 (Chốt chu kỳ): hợp dọn tồn đọng, đóng việc cũ, chuẩn bị mặt bằng cho chu kỳ mới."
-  },
-  monthHint: {
-    1: "Tháng cá nhân 1: ưu tiên mở đầu 1 việc cụ thể.",
-    2: "Tháng cá nhân 2: ưu tiên trao đổi, lắng nghe, chốt điều khoản.",
-    3: "Tháng cá nhân 3: hợp trình bày, kết nối, thử ý tưởng ngắn.",
-    4: "Tháng cá nhân 4: hợp xử lý tồn đọng, sổ sách, quy trình.",
-    5: "Tháng cá nhân 5: dễ phát sinh lịch đột xuất, giữ phương án dự phòng.",
-    6: "Tháng cá nhân 6: tập trung chăm khách/đội ngũ và chất lượng bàn giao.",
-    7: "Tháng cá nhân 7: giảm họp hành dư thừa, tự rà soát lại số liệu.",
-    8: "Tháng cá nhân 8: hợp đàm phán, thu hồi công nợ, chốt mục tiêu.",
-    9: "Tháng cá nhân 9: dọn dẹp đầu việc cũ để bước sang tháng mới nhẹ hơn."
+    1: "Mở chu kỳ: hợp khởi động, thử nghiệm có giới hạn.",
+    2: "Tích lũy & phối hợp: củng cố quan hệ, chuẩn bị nền.",
+    3: "Mở rộng & kết nối: học kỹ năng mới, truyền thông.",
+    4: "Siết nền & kiểm tra: rà soát chi phí, quy trình, sức khỏe.",
+    5: "Biến động & thích ứng: giữ kỷ luật tối thiểu trước quyết định nhanh.",
+    6: "Trách nhiệm & hoàn thiện: chăm sản phẩm, gia đình, uy tín.",
+    7: "Thu gọn & đánh giá: kiểm chứng lại, nghỉ phục hồi.",
+    8: "Quản trị & bứt phá: đẩy tự chủ, cấu trúc tài chính.",
+    9: "Chốt chu kỳ: dọn tồn đọng, đóng việc cũ."
   }
 };
 
@@ -287,6 +242,7 @@ function render(profile) {
   const pinnacles = calcPinnacles(y, m, d, ruling.base, ry);
   const chart = calcBirthChart(y, m, d);
   const cycles = calcCycles(y, m, d, ry);
+  const curWin = getPyWindow(cycles.personalYear, ry);
 
   const sections = [];
   const r = KB.ruling[ruling.value];
@@ -310,13 +266,6 @@ function render(profile) {
     });
   }
 
-  Object.entries(chart.counts).forEach(([n, c]) => {
-    if (c >= 2 && KB.repeats[n]) {
-      const txt = KB.repeats[n][c] || KB.repeats[n][2];
-      if (txt) sections.push({ ref: `Số lặp biểu đồ · ${c} số ${n}`, lines: [txt] });
-    }
-  });
-
   chart.present.forEach((a) => {
     if (KB.arrows[a.id]) sections.push({ ref: `Mũi tên có · ${a.name} (${a.id})`, lines: [KB.arrows[a.id]] });
   });
@@ -324,21 +273,19 @@ function render(profile) {
     if (KB.missingArrows[a.id]) sections.push({ ref: `Mũi tên trống · ${a.id}`, lines: [KB.missingArrows[a.id]] });
   });
 
-  if (KB.personalYear[cycles.personalYear]) {
-    sections.push({
-      ref: `Chu kỳ hiện tại · Năm ${cycles.personalYear} / Tháng ${cycles.personalMonth} / Ngày ${cycles.personalDay}`,
-      lines: [
-        KB.personalYear[cycles.personalYear],
-        KB.monthHint[cycles.personalMonth] || ""
-      ].filter(Boolean)
-    });
-  }
+  sections.push({
+    ref: `Năm cá nhân ${cycles.personalYear} · ${curWin.months} tháng (${curWin.startDate} → ${curWin.endDate})`,
+    lines: [
+      `Quy ước bảng: ${curWin.label} đến ${curWin.endLabel}.`,
+      KB.personalYear[cycles.personalYear] || ""
+    ]
+  });
 
   const layout = [3, 6, 9, 2, 5, 8, 1, 4, 7];
 
   latestSummary = [
     `Hồ sơ: ${profile.name || "Chưa đặt tên"} (${profile.dob}) | Xem ngày: ${profile.refDate}`,
-    `Số chủ đạo: ${ruling.display} | Năm/Tháng/Ngày cá nhân: ${cycles.personalYear}/${cycles.personalMonth}/${cycles.personalDay}`,
+    `Số chủ đạo: ${ruling.display} | Năm cá nhân: ${cycles.personalYear} (${curWin.months} tháng: ${curWin.startDate} → ${curWin.endDate})`,
     ...sections.map((s) => `[${s.ref}] ${s.lines.join(" ")}`)
   ].join("\n");
 
@@ -346,7 +293,11 @@ function render(profile) {
     <div class="card">
       <div class="kpis">
         <div class="kpi"><b>${ruling.display}</b><span>Số chủ đạo</span></div>
-        <div class="kpi"><b>${cycles.personalYear}</b><span>Năm cá nhân (${ry})</span></div>
+        <div class="kpi">
+          <b>${cycles.personalYear}</b>
+          <span>Năm cá nhân (${curWin.months} tháng)</span>
+          <small>${curWin.startDate} → ${curWin.endDate}</small>
+        </div>
         <div class="kpi"><b>${cycles.personalMonth}</b><span>Tháng cá nhân</span></div>
         <div class="kpi"><b>${cycles.personalDay}</b><span>Ngày cá nhân</span></div>
       </div>
@@ -377,10 +328,37 @@ function render(profile) {
     </div>
 
     <div class="card">
-      <strong>Chu kỳ 9 năm</strong>
+      <strong>Chu kỳ 9 năm (kèm mốc hiệu lực)</strong>
       <div class="cycle">
-        ${cycles.years.map((x) => `<div class="yr ${x.now ? "now" : ""}"><div>${x.yr}</div><b>${x.val}</b></div>`).join("")}
+        ${cycles.years.map((x) => `
+          <div class="yr ${x.now ? "now" : ""}">
+            <div>${x.yr}</div>
+            <b>${x.val}</b>
+            <small>${x.win.months}t · ${x.win.start}</small>
+          </div>
+        `).join("")}
       </div>
+    </div>
+
+    <div class="card">
+      <strong>Bảng mốc thời gian Năm cá nhân (theo bảng cập nhật)</strong>
+      <table>
+        <thead>
+          <tr><th>Năm số</th><th>Ngày bắt đầu</th><th>Ngày kết thúc</th><th>Kéo dài trong</th></tr>
+        </thead>
+        <tbody>
+          ${Object.entries(PY_SCHEDULE).map(([num, s]) => {
+            const n = Number(num);
+            const isNow = n === cycles.personalYear;
+            return `<tr class="${isNow ? "now" : ""}">
+              <td>Năm ${n}${isNow ? " (Hiện tại)" : ""}</td>
+              <td>${s.label}</td>
+              <td>${s.endLabel}</td>
+              <td>${s.months} tháng</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
     </div>
 
     <div class="card">
