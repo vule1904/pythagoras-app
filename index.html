@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#12141a" />
-  <title>Pythagoras — Công việc, Tài chính & Năm Cá Nhân</title>
+  <title>Pythagoras — Bản Đọc Sâu</title>
   <style>
     :root{
       --bg:#12141a; --surface:#181c24; --tile:#1e2430;
@@ -12,11 +12,11 @@
       --accent:#d8b98a; --ok:#6fb3b8; --warn:#d48c70;
     }
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,sans-serif}
     .wrap{max-width:880px;margin:0 auto;padding:24px 16px 72px}
     h1{font-size:21px;margin:0 0 4px;font-weight:600}
     .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px}
     .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
     label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
     input,button{border-radius:10px;border:1px solid var(--border);font:inherit}
@@ -28,13 +28,13 @@
     .kpi b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
     .kpi span{font-size:12px;color:var(--muted)}
     .kpi small{display:block;font-size:11px;color:#dce2ec;margin-top:4px}
-    .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+    .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
     .box{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:14px}
-    .box h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+    .box h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
     .box.do h3{color:var(--ok)}
     .box.dont h3{color:var(--warn)}
     .box ul{margin:0;padding-left:18px;color:#dce2ec}
-    .box li{margin:5px 0}
+    .box li{margin:8px 0}
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px}
     .cell{background:var(--tile);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-variant-numeric:tabular-nums}
     .cell .n{font-size:18px;font-weight:700}
@@ -43,19 +43,20 @@
     .tag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:var(--tile)}
     .tag.ok{border-color:rgba(111,179,184,.45);color:var(--ok)}
     .tag.miss{color:var(--muted)}
-    .pinnacles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
-    .pin{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:12px;font-variant-numeric:tabular-nums}
+    .pinnacles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+    .pin{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:14px;font-variant-numeric:tabular-nums}
     .pin.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
     .pin b{font-size:20px;color:var(--accent)}
     .pin .age{font-size:12px;color:var(--muted);margin-top:2px}
-    .pin .desc{font-size:13px;margin-top:8px;line-height:1.55;color:#dce2ec}
+    .pin .desc{font-size:13px;margin-top:8px;line-height:1.6;color:#dce2ec}
     .cycle{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:10px}
     .yr{background:var(--tile);border:1px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
     .yr.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
     .yr small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
-    .section{border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0}
+    .section{border-left:2px solid var(--accent);padding:4px 0 4px 16px;margin:16px 0}
     .section .ref{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-bottom:4px}
-    .section p{margin:4px 0;color:#dce2ec}
+    .section p{margin:6px 0;color:#dce2ec}
+    .lead{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:12px;color:#eceff4}
     .hist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .chip{background:var(--tile);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer}
     .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -67,8 +68,8 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Pythagoras — Công việc, Tài chính & Năm Cá Nhân</h1>
-    <p class="sub">Khung tham chiếu TS. David A. Phillips · Giữ 11/2 · Mốc 10/13 tháng · Tập trung thực thi & dòng tiền</p>
+    <h1>Pythagoras — Bản Đọc Sâu</h1>
+    <p class="sub">Khung tham chiếu TS. David A. Phillips · Giữ 11/2 · Mốc 10/13 tháng · Đọc sâu Công việc, Tài chính & Năm cá nhân</p>
 
     <div class="card">
       <div class="row">
@@ -116,12 +117,10 @@ function toDateObj(dStr, year) {
   const [dd, mm] = dStr.split("/").map(Number);
   return new Date(year, mm - 1, dd);
 }
-
 function getPyWindow(py, refY) {
   const s = PY_SCHEDULE[py];
   return { ...s, startDate: `${s.start}/${refY + s.startOffset}`, endDate: `${s.end}/${refY + s.endOffset}` };
 }
-
 function getActivePy(y, m, d, refY, refM, refD) {
   const uDay = reduce1(d), uMonth = reduce1(m);
   const target = new Date(refY, refM - 1, refD);
@@ -137,7 +136,6 @@ function getActivePy(y, m, d, refY, refM, refD) {
   const py = reduce1(uDay + uMonth + reduce1(refY));
   return { py, cycleYear: refY, ...getPyWindow(py, refY) };
 }
-
 function calcRulingNumber(y, m, d) {
   const total = sumDigits(`${d}${m}${y}`);
   if ([10, 11, 22].includes(total)) {
@@ -147,7 +145,6 @@ function calcRulingNumber(y, m, d) {
   while (cur > 9 && ![11, 22].includes(cur)) cur = sumDigits(cur);
   return { value: cur, base: cur === 11 ? 2 : cur === 22 ? 4 : cur, display: cur === 11 ? "11/2" : cur === 22 ? "22/4" : String(cur) };
 }
-
 function calcPinnacles(y, m, d, rulingBase, refY) {
   const rm = reduce1(m), rd = reduce1(d), ry = reduce1(y);
   const age1 = 36 - (rulingBase === 10 ? 1 : rulingBase);
@@ -160,7 +157,6 @@ function calcPinnacles(y, m, d, rulingBase, refY) {
     { idx: 4, val: reducePin(rm + ry), range: `Từ ${age3 + 1} tuổi trở đi`, now: curAge > age3 }
   ];
 }
-
 function calcBirthChart(y, m, d) {
   const digits = [...`${d}${m}${y}`].map(Number).filter((n) => n >= 1 && n <= 9);
   const counts = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [i + 1, 0]));
@@ -181,7 +177,6 @@ function calcBirthChart(y, m, d) {
     missing: ARROWS.filter((a) => a.cells.every((n) => counts[n] === 0))
   };
 }
-
 function calcCycles(y, m, d, refY, refM, refD) {
   const uDay = reduce1(d), uMonth = reduce1(m);
   const active = getActivePy(y, m, d, refY, refM, refD);
@@ -197,103 +192,228 @@ function calcCycles(y, m, d, refY, refM, refD) {
 }
 
 const WORK_FINANCE = {
-  2:  { role: "Điều phối, đối tác, hậu cần, giữ nhịp đội ngũ.", money: "Hợp dòng tiền đều từ hợp đồng dài hạn; tránh góp vốn mơ hồ.", guard: "Chốt điều khoản & quyền quyết định bằng văn bản trước khi xuống tiền." },
-  3:  { role: "Định vị thương hiệu, truyền thông, mở rộng thị trường.", money: "Dễ tạo doanh thu nhanh theo chiến dịch nhưng hao phí nếu thiếu kiểm soát.", guard: "Khóa ngân sách marketing theo % doanh thu thực thu." },
-  4:  { role: "Vận hành chuẩn, tối ưu chi phí, xây hệ thống.", money: "Tích lũy bền nhờ kỷ luật; dễ lỡ nhịp nếu quá sợ rủi ro.", guard: "Dành quỹ thử nghiệm nhỏ có giới hạn để không bị tụt công nghệ/thị trường." },
-  5:  { role: "Phát triển kênh mới, xử lý biến động, mở rộng tệp.", money: "Biên độ lên xuống rộng; hợp xoay vòng ngắn hạn hơn chôn vốn dài.", guard: "Không dồn toàn bộ thanh khoản vào 1 kèo biến động cao." },
-  6:  { role: "Chăm sóc khách hàng, chất lượng sản phẩm, giữ uy tín.", money: "Dòng tiền từ khách cũ & giới thiệu; dễ âm lợi nhuận vì ưu đãi quá tay.", guard: "Kiểm soát chiết khấu, công nợ và chi phí hậu mãi." },
-  7:  { role: "Nghiên cứu, kiểm toán nội bộ, tái cấu trúc mô hình.", money: "Nên ưu tiên bảo toàn vốn & giảm đòn bẩy hơn săn lợi nhuận nóng.", guard: "Tránh tin lời rủ rê đầu tư thiếu số liệu kiểm chứng." },
-  8:  { role: "Điều hành trực tiếp, thương lượng lớn, quản trị vốn.", money: "Nhạy với quy mô & đòn bẩy tài chính; dễ trả giá nếu mất thanh khoản.", guard: "Luôn giữ đệm tiền mặt dự phòng và rà soát công nợ định kỳ." },
-  9:  { role: "Tái cơ cấu danh mục, chốt dự án, mở rộng tầm nhìn.", money: "Hợp thu hồi vốn, thanh lý mảng kém hiệu quả, giảm nợ.", guard: "Tránh mở chuỗi chi nhánh/dòng sản phẩm mới khi chưa dọn xong mảng cũ." },
-  10: { role: "Tiên phong mở hướng, dẫn dắt mũi nhọn.", money: "Có sức bật khi tập trung đúng 1 sản phẩm/thị trường chủ lực.", guard: "Cắt bớt dự án phụ gây phân tán dòng tiền." },
-  11: { role: "Định hướng chiến lược, đọc tín hiệu thị trường sớm.", money: "Dễ biến động tâm lý khi thị trường rung lắc; cần tách cảm xúc khỏi lệnh tiền.", guard: "Dùng quy tắc chốt lời/cắt lỗ cứng và có người kiểm soát số liệu." },
-  22: { role: "Kiến trúc hệ thống lớn, liên kết chuỗi cung ứng.", money: "Tiềm năng quy mô cao nhưng áp lực vốn & nhân sự rất lớn.", guard: "Chia giai đoạn giải ngân theo cột mốc nghiệm thu thực tế." }
+  2: {
+    role: "Bạn tạo giá trị tốt nhất ở những vị trí cần sự kết nối, giữ nhịp và điều phối giữa nhiều bên. Bạn không cần phải là người ồn ào nhất phòng họp, nhưng bạn thường là người nhìn ra chỗ nào đang lệch nhịp và giúp cả đội chạy trơn tru trở lại.",
+    money: "Dòng tiền phù hợp nhất với các nguồn thu ổn định, hợp đồng dài hạn hoặc vai trò chia sẻ lợi nhuận rõ ràng. Bạn thường kiếm tiền tốt hơn khi đi cùng đối tác đáng tin thay vì gồng hết mọi rủi ro một mình.",
+    guard: "Điểm dễ mất tiền nhất là cả nể: nể mối quan hệ mà cho nợ dài, nể lời mời mà góp vốn khi chưa rõ cơ chế chia lỗ. Trước khi xuống tiền, hãy tách bạch tình cảm và giấy tờ, chốt rõ quyền quyết định và điểm rút lui."
+  },
+  3: {
+    role: "Bạn mạnh ở khả năng nắm bắt thông tin nhanh, diễn đạt rõ ràng và kết nối ý tưởng thành câu chuyện dễ hiểu. Bạn hợp với công việc cần sáng tạo, bán hàng, xây dựng thương hiệu hoặc mở rộng thị trường.",
+    money: "Bạn có thể tạo ra doanh thu khá nhanh khi vào đúng sóng, nhưng cũng rất dễ hao hụt vì chi theo cảm hứng hoặc mở quá nhiều mặt trận cùng lúc trước khi một mảng kịp sinh lời ổn định.",
+    guard: "Hãy đặt trần ngân sách cố định cho các hoạt động thử nghiệm/marketing và đo bằng tiền thực thu về tài khoản, không đo bằng lượt tương tác hay lời khen bên ngoài."
+  },
+  4: {
+    role: "Lợi thế lớn nhất của bạn là độ bền, tính kỷ luật và khả năng biến ý tưởng rời rạc thành quy trình chạy được. Bạn là người xây nền cực chắc trong vận hành, quản trị chi phí, kỹ thuật hoặc tổ chức hệ thống.",
+    money: "Tài chính của bạn đi lên bền vững nhờ tích lũy và kiểm soát rủi ro tốt. Bạn ít khi cháy túi vì bốc đồng, nhưng ngược lại đôi khi đánh mất cơ hội tốt vì chần chừ quá lâu để chờ mọi thứ hoàn hảo.",
+    guard: "Dành sẵn một phần nhỏ vốn (chỉ ở mức mất không ảnh hưởng nền tảng) để thử nghiệm kênh mới hoặc công cụ mới, tránh để mình bị tụt lại so với tốc độ thị trường."
+  },
+  5: {
+    role: "Bạn phát huy mạnh nhất khi môi trường có sự chuyển động, cần xoay xở nhanh và mở hướng đi mới. Nếu bị nhốt vào công việc lặp đi lặp lại quá lâu mà không có quyền thử nghiệm, năng suất của bạn sẽ tụt rất nhanh.",
+    money: "Dòng tiền của bạn thường có biên độ lên xuống rõ. Bạn hợp với các mô hình xoay vòng vốn nhanh, linh hoạt hơn là chôn toàn bộ tiền vào một tài sản kém thanh khoản trong thời gian dài.",
+    guard: "Đừng bao giờ dồn hết tiền mặt vào một cơ hội chỉ vì thấy nó đang tăng nóng. Luôn giữ một quỹ dự phòng cố định tách biệt khỏi tài khoản giao dịch/kinh doanh để đầu óc đủ tỉnh táo khi thị trường đảo chiều."
+  },
+  6: {
+    role: "Bạn có tinh thần trách nhiệm cao và rất nhạy với chất lượng sản phẩm/dịch vụ. Bạn làm tốt ở các vai trò xây dựng uy tín, giữ chân khách hàng cũ, quản lý đội ngũ hoặc chăm chút những chi tiết mà người khác hay bỏ qua.",
+    money: "Nguồn tiền bền nhất của bạn đến từ niềm tin và sự giới thiệu lâu dài. Tuy nhiên, bạn lại dễ bị bào mòn biên lợi nhuận vì hay ưu đãi quá tay, ngại tăng giá hoặc gánh hộ chi phí cho người khác.",
+    guard: "Tách bạch hoàn toàn tài khoản gia đình và tài khoản công việc. Kiểm soát chặt chiết khấu, công nợ và chi phí hậu mãi — làm tốt nhưng phải có lời, không lấy sự mệt mỏi của mình để bù cho giá bán thấp."
+  },
+  7: {
+    role: "Bạn là kiểu người thích đi tới tận gốc vấn đề, tự kiểm chứng và không dễ bị cuốn theo đám đông. Bạn cực hợp với các giai đoạn cần nghiên cứu sâu, phân tích dữ liệu, tái cấu trúc mô hình hoặc kiểm toán nội bộ.",
+    money: "Bạn phù hợp với chiến lược bảo toàn vốn, đi chắc từng bước và hiểu rõ bản chất thứ mình đang bỏ tiền vào hơn là chạy theo các kèo lướt sóng ngắn hạn theo tin đồn.",
+    guard: "Tránh ra quyết định tài chính khi đang thiếu thông tin hoặc quá khép kín không chịu nghe góc nhìn phản biện từ người có chuyên môn. Mọi khoản đầu tư đều cần số liệu rõ ràng trên giấy."
+  },
+  8: {
+    role: "Bạn có năng lực nhìn bức tranh lợi ích – chi phí – con người khá nhanh, chịu được áp lực và có tố chất cầm trịch. Bạn phù hợp với vai trò điều hành trực tiếp, thương lượng, quản trị vốn hoặc xây dựng quy mô kinh doanh.",
+    money: "Bạn nhạy với đòn bẩy và quy mô, nên khi đi đúng hướng có thể tạo bước nhảy rất lớn về tài sản. Mặt trái là khi đang đà thắng, bạn dễ tự tin quá mức và dùng đòn bẩy vượt quá biên an toàn thanh khoản.",
+    guard: "Luôn kiểm soát chặt dòng tiền mặt và công nợ định kỳ. Trong kinh doanh, doanh thu lớn không cứu được doanh nghiệp nếu mất thanh khoản — hãy đặt nguyên tắc dự phòng bắt buộc trước khi tái đầu tư."
+  },
+  9: {
+    role: "Bạn thường nhìn rộng hơn lợi ích trước mắt, có khả năng bao quát cả hệ thống và hiểu nhiều kiểu người khác nhau. Bạn hợp với công việc cần tầm nhìn, định hướng giá trị hoặc tái cơ cấu những mô hình đã cũ.",
+    money: "Tài chính của bạn sẽ gọn gàng nhất khi bạn biết buông đúng lúc những mảng không còn hiệu quả để dồn lực vào cốt lõi. Càng ôm nhiều việc ngoài tầm kiểm soát, dòng tiền càng dễ bị rò rỉ.",
+    guard: "Trước khi mở thêm dòng sản phẩm mới hay dự án mới, hãy dọn xong tồn đọng và nợ xấu của phần cũ. Làm rõ hiệu quả từng đầu việc bằng con số cụ thể thay vì giữ vì tiếc công."
+  },
+  10: {
+    role: "Bạn mang tinh thần tự lập cao và có sức bật rất rõ khi được trao quyền tự quyết. Bạn không hợp kiểu đứng sau chờ chỉ đạo chi li; khi có một mục tiêu đủ lớn để theo đuổi, bạn làm việc với cường độ rất mạnh.",
+    money: "Khả năng kiếm tiền của bạn tỷ lệ thuận với độ tập trung. Nếu bạn rải sức ra quá nhiều hướng cùng lúc vì thấy cái nào cũng hay, kết quả sẽ rất loãng; nhưng khi khóa đúng một mũi nhọn, sức bật sẽ rất khác.",
+    guard: "Mỗi 6 đến 12 tháng, hãy chủ động cắt bớt những việc phụ không tạo đòn bẩy thực tế cho thu nhập hoặc uy tín. Đừng để sự linh hoạt của mình biến thành sự phân tán."
+  },
+  11: {
+    role: "Bạn có trực giác rất nhanh và độ nhạy cảm cao với không khí thị trường cũng như ý định thật của người đối diện. Nhiều lúc bạn 'ngửi' thấy rủi ro hoặc cơ hội trước khi số liệu kịp phản ánh rõ. Khi biết giữ mình bình tĩnh, bạn tạo ra sức ảnh hưởng rất lớn về định hướng và chiến lược.",
+    money: "Thử thách lớn nhất của bạn về tiền bạc không phải là thiếu cơ hội, mà là **tâm lý dễ bị khuếch đại khi thị trường rung lắc**. Khi hưng phấn bạn dễ kỳ vọng quá cao; khi gặp biến động bạn dễ tự tạo áp lực và ra quyết định vội vàng theo cảm xúc thay vì dữ liệu.",
+    guard: "Bắt buộc phải dùng **kỷ luật cứng** để cân lại sự nhạy cảm: luôn đặt sẵn mức chốt lời/cắt lỗ hoặc giới hạn vốn trước khi vào lệnh/dự án, và nên có một người hoặc một bảng số liệu khách quan kiểm tra chéo trước khi quyết định lớn."
+  },
+  22: {
+    role: "Bạn có khả năng hiếm gặp: vừa nhìn được bức tranh lớn mang tính hệ thống, vừa hiểu cách biến nó thành cấu trúc thực tế. Bạn hợp với những bài toán xây nền dài hạn, liên kết chuỗi cung ứng hoặc tổ chức đội ngũ nhiều tầng.",
+    money: "Tiềm năng quy mô tài chính của bạn rất lớn, nhưng đi kèm là áp lực vốn, nhân sự và trách nhiệm không hề nhẹ. Nếu cố làm một mình tất cả các khâu, bạn sẽ rất nhanh kiệt sức hoặc rơi vào trạng thái trì trệ.",
+    guard: "Hãy chia lộ trình lớn thành từng giai đoạn nhỏ có cột mốc nghiệm thu rõ ràng rồi mới giải ngân bước tiếp theo. Chấp nhận giao việc cho người bù khuyết thay vì tự gánh toàn bộ."
+  }
 };
 
 const PY_DO_DONT = {
   1: {
-    do: ["Mở đầu dự án/sản phẩm mới có giới hạn ngân sách", "Chốt lại định vị & KPI cho chu kỳ 9 năm", "Thử nghiệm kênh bán mới để đo phản hồi"],
-    dont: ["Ôm dàn trải nhiều mảng cùng lúc", "Vay nợ lớn khi chưa có dòng tiền nền", "Bỏ qua khâu kiểm thử thị trường"]
+    summary: "Đây là năm mở đầu một chu kỳ 9 năm mới: năng lượng cũ đã khép lại, bạn đang đứng ở điểm xuất phát để đặt lại luật chơi cho chính mình.",
+    do: [
+      "Chủ động khởi động 1–2 hướng đi mới hoặc thử nghiệm sản phẩm/dịch vụ ở quy mô nhỏ để đo phản ứng thực tế.",
+      "Chốt lại định vị bản thân, mục tiêu trọng tâm và tiêu chí thành công cho cả chặng dài phía trước.",
+      "Mở rộng tệp tiếp xúc mới có chọn lọc, ưu tiên những người giúp bạn nhìn rõ hướng đi hơn."
+    ],
+    dont: [
+      "Ôm dàn trải nhiều dự án lớn cùng lúc khi nguồn lực và dữ liệu thực tế chưa đủ dày.",
+      "Vay mượn hoặc dùng đòn bẩy tài chính nặng ngay ở pha đầu khi dòng tiền nền chưa vững.",
+      "Nóng vội đòi kết quả lớn ngay lập tức — năm 1 là năm gieo hạt và thử sai có kiểm soát."
+    ]
   },
   2: {
-    do: ["Củng cố quan hệ đại lý, đối tác, khách hàng cốt lõi", "Đàm phán lại điều khoản, chiết khấu, lịch thanh toán", "Xây tài liệu/quy trình phối hợp nội bộ"],
-    dont: ["Đơn thương độc mã ép tiến độ cực đoan", "Dễ dãi công nợ vì ngại mất lòng", "Quyết định vốn lớn trong lúc căng thẳng"]
+    summary: "Sau nhịp khởi động của năm 1, năm 2 chậm lại để bạn củng cố nội lực, xây dựng liên minh và học cách phối hợp sâu hơn với những người xung quanh.",
+    do: [
+      "Tập trung chăm sóc và củng cố quan hệ với khách hàng cốt lõi, đại lý, đối tác đã có.",
+      "Đàm phán lại các điều khoản hợp tác, chiết khấu, lịch thanh toán cho rõ ràng và bền vững hơn.",
+      "Hoàn thiện quy trình phối hợp nội bộ để đỡ phụ thuộc vào việc nhắc nhở thủ công."
+    ],
+    dont: [
+      "Nóng ruột ép tiến độ cực đoan hoặc đơn thương độc mã tự quyết hết mọi việc quan trọng.",
+      "Dễ dãi cho nợ dài hạn hoặc nhượng bộ quá mức chỉ vì ngại làm mất lòng đối tác.",
+      "Ra quyết định vốn lớn trong lúc cảm xúc đang căng thẳng hoặc thiếu sự đồng thuận."
+    ]
   },
   3: {
-    do: ["Đẩy truyền thông, giới thiệu, mở rộng mạng lưới", "Đóng gói thông điệp bán hàng rõ ràng, dễ hiểu", "Đầu tư học kỹ năng thương mại/công cụ mới"],
-    dont: ["Tung nhiều sản phẩm cùng lúc làm loãng nguồn lực", "Chi vượt ngân sách vì cảm hứng nhất thời", "Bỏ bê khâu chốt sổ & giao hàng"]
+    summary: "Năm 3 là pha năng lượng mở rộng ra bên ngoài: đầu óc sáng hơn, giao tiếp trôi chảy hơn và dễ xuất hiện nhiều cơ hội kết nối mới.",
+    do: [
+      "Đẩy mạnh truyền thông, chia sẻ giá trị thực tế và làm rõ thông điệp bán hàng để tiếp cận khách hàng mới.",
+      "Đầu tư học thêm kỹ năng thương mại, công cụ mới hoặc cách đóng gói sản phẩm cho dễ hiểu hơn.",
+      "Tận dụng các cuộc gặp gỡ, sự kiện để mở rộng mạng lưới hỗ trợ cho công việc."
+    ],
+    dont: [
+      "Tung ra quá nhiều ý tưởng cùng lúc khiến đội ngũ bị loãng và không cái nào tới đích.",
+      "Chi tiêu quá tay cho hình ảnh hoặc chiến dịch chưa đo được hiệu quả hoàn vốn.",
+      "Mải nói về kế hoạch tương lai mà bỏ bê khâu giao hàng, chăm sóc và chốt sổ hiện tại."
+    ]
   },
   4: {
-    do: ["Siết quy trình, chuẩn hóa kho/đơn/chi phí", "Rà soát biên lợi nhuận, thuế, pháp lý, hợp đồng", "Tích lũy dự phòng & đào tạo đội ngũ"],
-    dont: ["Mở rộng nóng hoặc dùng đòn bẩy cao", "Cố chấp giữ cách làm cũ đã lỗ", "Bỏ qua sức khỏe vì làm việc quá tải"]
+    summary: "Năm 4 là một năm 'kiểm tra sức bền' rất rõ trong chu kỳ: mọi thứ thiếu nền tảng, làm ẩu hoặc rò rỉ chi phí đều dễ lộ ra để buộc bạn phải chấn chỉnh.",
+    do: [
+      "Siết lại quy trình vận hành, quản lý kho bãi, đơn hàng, chi phí ẩn và tính kỷ luật trong công việc.",
+      "Rà soát kỹ biên lợi nhuận từng mảng, hợp đồng, thuế và các nghĩa vụ pháp lý liên quan.",
+      "Ưu tiên tích lũy quỹ dự phòng và chăm sóc sức khỏe thể chất theo lịch điều độ."
+    ],
+    dont: [
+      "Mở rộng nóng, mở thêm điểm bán/dòng sản phẩm ồ ạt hoặc dùng đòn bẩy cao trong năm này.",
+      "Cố chấp giữ những cách làm cũ đã chứng minh là kém hiệu quả hoặc đang lỗ.",
+      "Làm việc quá tải kéo dài mà bỏ qua tín hiệu cảnh báo của cơ thể."
+    ]
   },
   5: {
-    do: ["Tái cơ cấu kênh phân phối, thích ứng nhanh với biến động", "Tối ưu vòng quay hàng tồn và dòng tiền ngắn hạn", "Thử nghiệm thị trường ngách có điểm dừng"],
-    dont: ["Chôn vốn dài hạn vào tài sản kém thanh khoản", "Đổi chiến lược liên tục chưa đủ dữ liệu đo", "Giao dịch thiếu kiểm chứng pháp lý/đối tác"]
+    summary: "Năm 5 mang năng lượng của sự dịch chuyển, thay đổi và linh hoạt. Những kế hoạch cứng nhắc thường phải điều chỉnh để thích ứng với cơ hội hoặc biến động mới.",
+    do: [
+      "Tái cơ cấu kênh phân phối, cách tiếp cận khách hàng để theo kịp nhịp thay đổi của thị trường.",
+      "Ưu tiên vòng quay hàng tồn nhanh và giữ dòng tiền linh hoạt để dễ xoay xở khi có biến.",
+      "Cho phép bản thân thử nghiệm những thị trường ngách mới nhưng luôn có điểm dừng rõ ràng."
+    ],
+    dont: [
+      "Chôn toàn bộ vốn vào tài sản kém thanh khoản hoặc hợp đồng dài hạn khó thoát.",
+      "Đổi chiến lược liên tục mỗi tuần chỉ vì nghe theo biến động ngắn hạn bên ngoài.",
+      "Ký kết hợp tác nhanh với đối tác mới khi chưa kiểm chứng kỹ uy tín và pháp lý."
+    ]
   },
   6: {
-    do: ["Nâng chuẩn chất lượng, bảo hành, chăm sóc khách cũ", "Xây niềm tin dài hạn & văn hóa đội ngũ", "Cân đối chi tiêu gia đình – doanh nghiệp"],
-    dont: ["Bán phá giá hoặc gánh hộ rủi ro của đối tác", "Quên tách bạch tài khoản cá nhân và kinh doanh", "Nhận việc vượt năng lực bàn giao"]
+    summary: "Năm 6 hướng trọng tâm về trách nhiệm, uy tín, gia đình và chất lượng thật của những gì bạn đang xây dựng. Đây là năm làm sâu hơn là làm rộng.",
+    do: [
+      "Nâng chuẩn chất lượng sản phẩm, dịch vụ hậu mãi và trải nghiệm của khách hàng cũ.",
+      "Xây dựng niềm tin dài hạn với đội ngũ cộng sự và giữ sự ổn định trong gia đình.",
+      "Cân đối lại thời gian và tài chính giữa trách nhiệm cá nhân với mục tiêu công việc."
+    ],
+    dont: [
+      "Bán phá giá hoặc gánh hộ rủi ro cho đối tác/khách hàng vượt quá sức chịu đựng của mình.",
+      "Trộn lẫn tiền chi tiêu cá nhân với dòng tiền kinh doanh gây khó kiểm soát lời lỗ.",
+      "Nhận thêm quá nhiều việc vượt năng lực bàn giao chỉ vì ngại từ chối."
+    ]
   },
   7: {
-    do: ["Kiểm toán lại toàn bộ mô hình, chi phí ẩn, tồn kho", "Cắt mảng kém hiệu quả, giảm nợ vay", "Dành thời gian tái tạo năng lượng & cập nhật kiến thức"],
-    dont: ["Đầu tư theo tin đồn/FOMO", "Mở rộng quy mô ồ ạt", "Khép kín tới mức bỏ qua cảnh báo rủi ro từ cộng sự"]
+    summary: "Năm 7 (10 tháng) là **năm thu gọn, đánh giá và kiểm chứng**. Đây không phải là lúc chạy đua quy mô mà là lúc dừng lại nhìn thẳng vào con số thật, cắt bỏ phần rò rỉ, củng cố nội lực và chuẩn bị sức cho cú bứt phá ở năm 8.",
+    do: [
+      "Kiểm toán lại toàn bộ mô hình làm việc: mảng nào đang thực sự sinh lời, mảng nào đang ngốn thời gian và chi phí ẩn, hàng tồn và công nợ đang nằm ở đâu.",
+      "Chủ động cắt gọn các hoạt động kém hiệu quả, giảm bớt nợ vay và ưu tiên sự an toàn của dòng tiền mặt.",
+      "Dành thời gian nghỉ ngơi phục hồi, đọc sâu, cập nhật kiến thức chuyên môn và nâng cấp tư duy quản trị cho chu kỳ mới."
+    ],
+    dont: [
+      "Đầu tư hoặc mở rộng theo tin đồn, cảm xúc FOMO hay lời rủ rê thiếu số liệu kiểm chứng.",
+      "Vay mượn lớn để bành trướng quy mô ồ ạt — năm 7 thường trừng phạt rất nhanh các quyết định liều lĩnh thiếu nền.",
+      "Khép kín quá mức tới độ bỏ qua các cảnh báo rủi ro thực tế từ cộng sự, khách hàng hoặc báo cáo tài chính."
+    ]
   },
   8: {
-    do: ["Tối ưu quy mô, đàm phán thương vụ lớn, quản trị lợi nhuận", "Thiết lập hệ thống đo lường & phân quyền rõ ràng", "Chốt cơ chế chia lợi nhuận/thưởng theo hiệu quả"],
-    dont: ["Quên đệm thanh khoản khi mở rộng", "Siết nhân sự/đối tác cực đoan gây đứt gãy chuỗi", "Đánh cược tất tay vào 1 kèo"]
+    summary: "Năm 8 là pha tăng tốc về năng lực tự chủ, quản trị và thành quả vật chất. Những gì bạn đã xây chắc ở các năm trước có cơ hội được quy đổi thành quy mô rõ ràng hơn.",
+    do: [
+      "Đẩy mạnh đàm phán thương vụ lớn, tối ưu biên lợi nhuận và mở rộng quy mô ở những mảng đã kiểm chứng hiệu quả.",
+      "Thiết lập hệ thống đo lường, phân quyền và cơ chế thưởng/phạt rõ ràng để bộ máy tự chạy tốt hơn.",
+      "Quản lý tài chính có kỷ luật: tăng trưởng phải đi kèm kiểm soát dòng tiền."
+    ],
+    dont: [
+      "Quên giữ đệm thanh khoản tiền mặt khi đang trên đà mở rộng nhanh.",
+      "Quản trị quá cứng nhắc hoặc tạo áp lực cực đoan khiến nhân sự/đối tác chủ chốt gãy nhịp.",
+      "Đánh cược tất tay toàn bộ thành quả vào một thương vụ duy nhất."
+    ]
   },
   9: {
-    do: ["Thu hồi công nợ, xử lý hàng tồn, đóng dự án cũ", "Tri ân khách hàng/đối tác đồng hành lâu năm", "Chuẩn bị mặt bằng & ngân sách cho chu kỳ mới"],
-    dont: ["Ký cam kết dài hạn nặng gánh trước khi dọn xong cũ", "Nuôi tiếp các khoản lỗ kéo dài", "Trì hoãn quyết toán"]
+    summary: "Năm 9 là năm hoàn tất và khép lại một chu kỳ 9 năm. Trọng tâm là dọn dẹp gọn gàng những gì đã hết vai trò để bước sang năm 1 nhẹ nhàng hơn.",
+    do: [
+      "Tập trung thu hồi công nợ, xử lý hàng tồn cũ và chốt dứt điểm các đầu việc còn treo.",
+      "Củng cố mối quan hệ tốt đẹp bằng việc giữ uy tín, tri ân khách hàng và đối tác đồng hành lâu năm.",
+      "Lập kế hoạch mặt bằng, ngân sách và định hướng cho chu kỳ 9 năm mới sắp mở ra."
+    ],
+    dont: [
+      "Ký các cam kết dài hạn nặng gánh ngay khi vẫn chưa giải quyết xong tồn đọng cũ.",
+      "Cố nuôi tiếp các mảng kinh doanh hoặc mối quan hệ đã lỗ kéo dài chỉ vì tiếc công.",
+      "Trì hoãn việc quyết toán, chốt sổ và buông bỏ những thứ không còn phù hợp."
+    ]
   }
 };
 
 const KB = {
   ruling: {
-    2: "Kết nối, lắng nghe, phối hợp và giữ nhịp cân bằng.",
-    3: "Tư duy nhanh, diễn đạt, liên kết ý tưởng.",
-    4: "Kỷ luật, cấu trúc, độ bền và quy trình.",
-    5: "Trải nghiệm, thích ứng, tự do trước biến động.",
-    6: "Trách nhiệm, chăm sóc, thẩm mỹ và tập thể.",
-    7: "Quan sát, kiểm chứng, chiều sâu chuyên môn.",
-    8: "Tổ chức, nguồn lực, tự chủ và chịu áp lực.",
-    9: "Bức tranh tổng thể, trách nhiệm và khép chu kỳ.",
-    10: "Độc lập khuếch đại: tiềm năng bứt phá phụ thuộc chọn mũi nhọn.",
-    11: "Nhạy cảm cao, trực giác mạnh, hướng giá trị sâu.",
-    22: "Dựng khung lớn trên nền thực tế."
+    2: "Bạn thuộc nhóm người thiên về kết nối, lắng nghe và giữ sự hài hòa. Điểm mạnh là khả năng đọc cảm xúc tinh tế và phối hợp đội nhóm mượt mà; điểm cần canh là dễ cả nể và mang áp lực của người khác về cho mình.",
+    3: "Bạn mang năng lượng tư duy nhanh, diễn đạt linh hoạt và sáng tạo. Bạn học nhanh và dễ khuấy động tinh thần tập thể, nhưng cần gắn ý tưởng với lịch làm việc cụ thể để không bị phân tán.",
+    4: "Bạn là người của thực tế, kỷ luật và cấu trúc. Bạn làm việc chắc chắn, đáng tin và giỏi xây dựng quy trình; điều cần tránh là sự cứng nhắc khiến mình chậm thích ứng khi hoàn cảnh đổi khác.",
+    5: "Bạn cần sự tự do, trải nghiệm và không gian để xoay xở linh hoạt. Khi được tin tưởng và thử nghiệm cái mới, bạn rất bứt phá; nhưng nếu bị gò bó quá lâu sẽ dễ chán và mất động lực.",
+    6: "Bạn đặt nặng trách nhiệm, sự chỉnh chu và lợi ích của những người xung quanh. Bạn rất giỏi chăm chút chất lượng và giữ uy tín, nhưng cần phân biệt rõ giữa giúp đỡ và làm thay để khỏi kiệt sức.",
+    7: "Bạn thiên về chiều sâu, quan sát và tự kiểm chứng. Bạn thích hiểu bản chất thay vì nghe theo đám đông, và thường trưởng thành rất nhanh sau các trải nghiệm thực tế của riêng mình.",
+    8: "Bạn có tố chất tự chủ, tổ chức nguồn lực và chịu áp lực tốt. Bạn nhìn thực tế khá sắc bén, hợp quản trị/kinh doanh; điều cần học là ủy quyền và giữ cân bằng giữa công việc với sức khỏe.",
+    9: "Bạn có tầm nhìn rộng, dễ đồng cảm và hướng về những giá trị lớn hơn lợi ích trước mắt. Điểm cần canh là dễ thất vọng khi thực tế thiếu lý tưởng và hay ôm đồm vượt quá sức mình.",
+    10: "Bạn mang nền độc lập của số 1 ở mức khuếch đại: tiềm năng bứt phá cao và thích tự quyết định hướng đi. Thành công của bạn phụ thuộc rất lớn vào việc chọn đúng 1 mũi nhọn để tập trung thay vì rải sức.",
+    11: "Bạn có độ nhạy cảm cao, trực giác mạnh và thường nhận ra những tín hiệu rất tinh tế trước người khác. Chính vì 'ăng-ten' bắt sóng quá mạnh nên bạn cũng dễ tự tạo áp lực nội tâm hoặc căng thẳng thần kinh nếu không có kỷ luật sinh hoạt, vận động và công việc có đầu ra cụ thể để neo mình lại.",
+    22: "Bạn mang tiềm năng kết hợp hiếm có giữa tầm nhìn rộng và khả năng tổ chức thực tế. Khi xây được đội ngũ và chia nhỏ lộ trình, bạn có thể tạo ra hệ thống lớn; nhưng nếu gồng làm một mình sẽ rất dễ quá tải."
   },
   pinnacle: {
-    1: "Tự lập, mở hướng, dám đứng ra quyết định.",
-    2: "Phối hợp, lắng nghe, xây liên minh.",
-    3: "Giao tiếp, học hỏi, mở rộng mạng lưới.",
-    4: "Xây nền, chuẩn hóa quy trình, tích lũy.",
-    5: "Dịch chuyển, thử nghiệm, thích ứng.",
-    6: "Trách nhiệm, gia đình, chất lượng sản phẩm.",
-    7: "Chiều sâu, kiểm chứng, chắt lọc kinh nghiệm.",
-    8: "Quản trị nguồn lực, tự chủ, quy mô.",
-    9: "Hoàn tất, buông bớt cái cũ, phục vụ.",
-    10: "Bứt phá cá nhân có chọn lọc.",
-    11: "Trưởng thành nội tâm, giữ trục trước áp lực."
+    1: "Đây là giai đoạn cuộc sống thúc đẩy bạn đứng ra tự lập, tự mở hướng đi và dám chịu trách nhiệm với quyết định của mình. Càng chủ động và bớt lệ thuộc, bạn càng tiến nhanh.",
+    2: "Giai đoạn này rèn luyện khả năng phối hợp, lắng nghe và xây dựng những mối liên kết bền vững. Thành quả đến từ sự kiên nhẫn và cách làm việc cùng người khác.",
+    3: "Giai đoạn mở rộng tư duy, học hỏi, giao tiếp và diễn đạt. Bạn sẽ tiến nhanh hơn nếu chịu bước ra ngoài, chia sẻ kiến thức và mở rộng mạng lưới.",
+    4: "Giai đoạn xây nền tảng vững chắc: kỷ luật, tài chính, quy trình và sức khỏe. Không phải lúc tìm đường tắt, mà là lúc làm chắc từng viên gạch.",
+    5: "Giai đoạn nhiều sự dịch chuyển, thử nghiệm và cơ hội mới. Bạn cần giữ tinh thần linh hoạt để thích ứng với thay đổi nhưng vẫn bám vào kỷ luật cốt lõi để không bị chệch hướng.",
+    6: "Giai đoạn trọng tâm đặt vào trách nhiệm, gia đình, đội ngũ và chất lượng thật của công việc. Những gì bạn chăm chút tử tế trong giai đoạn này sẽ trả quả rất bền.",
+    7: "Giai đoạn đi vào chiều sâu: tự học, kiểm chứng lại những lựa chọn cũ và rút ra bài học cốt lõi. Đừng vội chạy theo bề nổi — đây là lúc nâng cấp nội lực.",
+    8: "Giai đoạn tăng tốc về năng lực tự chủ, quản trị nguồn lực và quy mô thực tế. Cơ hội lớn thường đi kèm trách nhiệm và bài toán kỷ luật tài chính tương xứng.",
+    9: "Giai đoạn mở rộng tầm nhìn, hoàn tất những trách nhiệm lớn và buông bớt những thứ không còn phù hợp để bước sang tầng giá trị mới.",
+    10: "Giai đoạn bứt phá cá nhân mạnh mẽ nếu bạn chọn đúng trọng tâm và giữ được sự tập trung xuyên suốt.",
+    11: "Giai đoạn đòi hỏi trưởng thành rõ rệt về nội tâm, trực giác và bản lĩnh giữ vững trục cân bằng trước áp lực."
   },
   arrows: {
-    "1-5-9": "Quyết tâm: bám mục tiêu dai dẳng; tránh cố chấp khi số liệu sai.",
-    "3-5-7": "Tâm linh: nhạy trải nghiệm sâu; cần neo kiểm chứng thực tế.",
-    "3-6-9": "Trí tuệ: xử lý khái niệm tốt; tránh ở trong đầu quá lâu.",
-    "2-5-8": "Cân bằng cảm xúc: giữ độ mềm dẻo khi giao tiếp.",
-    "1-4-7": "Thực tế: ưu tiên tính khả thi và kết quả nhìn thấy.",
-    "1-2-3": "Kế hoạch: thích dựng trình tự; tránh trì hoãn chờ hoàn hảo.",
-    "7-8-9": "Hoạt động: nhịp làm việc cao, dễ bứt phá.",
-    "2-4-6": "Nhạy bén: quan sát chi tiết và đọc phản ứng nhanh."
+    "1-5-9": "Bạn có Mũi tên Quyết tâm (1-5-9): một khi đã thực sự chốt mục tiêu, bạn có sức bám rất dai và ít bỏ cuộc giữa chừng. Điều quan trọng nhất cần canh là phân biệt giữa **kiên trì đúng hướng** và **cố chấp khi số liệu/thực tế đã báo sai** — biết dừng đúng lúc cũng là một dạng bản lĩnh.",
+    "3-5-7": "Bạn có Mũi tên Tâm linh (3-5-7): bạn nhạy với những trải nghiệm chiều sâu và thường muốn tự mình kiểm chứng hơn là nghe người khác nói suông. Giữ sự kết nối giữa trực giác và bằng chứng thực tế sẽ giúp bạn đi rất vững.",
+    "3-6-9": "Bạn có Mũi tên Trí tuệ (3-6-9): trí nhớ và khả năng xâu chuỗi khái niệm tốt, thích đọc và phân tích. Điểm dễ vướng là ở trong đầu quá lâu mà chậm hành động thực địa — hãy luôn chuyển suy nghĩ thành việc nhỏ làm ngay.",
+    "2-5-8": "Bạn có Mũi tên Cân bằng cảm xúc (2-5-8): bạn giữ được độ mềm dẻo khá ổn khi giao tiếp, hiểu được cả lý lẽ lẫn cảm xúc của người đối diện.",
+    "1-4-7": "Bạn có Mũi tên Thực tế (1-4-7): bạn ưu tiên những gì khả thi, đo được và làm được ngay. Bạn ít kiên nhẫn với những kế hoạch chỉ hay trên giấy.",
+    "1-2-3": "Bạn có Mũi tên Kế hoạch (1-2-3): bạn thích có trình tự và khung sườn rõ trước khi bắt tay làm. Hãy tránh trì hoãn vì chờ một kế hoạch hoàn hảo tuyệt đối.",
+    "7-8-9": "Bạn có Mũi tên Hoạt động (7-8-9): năng lượng hành động và nhịp làm việc cao, dễ bứt phá khi ở trong môi trường năng động và có mục tiêu rõ.",
+    "2-4-6": "Bạn có Mũi tên Nhạy bén (2-4-6): bạn quan sát chi tiết và nắm bắt thái độ của người khác rất nhanh."
   },
   missingArrows: {
-    "1-5-9": "Trống 1-5-9: dễ chần chừ; chia nhỏ bước làm và khóa lịch.",
-    "3-5-7": "Trống 3-5-7: hoài nghi; kiểm chứng qua thử nghiệm nhỏ.",
-    "3-6-9": "Trống 3-6-9: dễ quên chi tiết; dùng checklist & lịch nhắc.",
-    "2-5-8": "Trống 2-5-8: nhạy tác động; tách phản hồi việc khỏi bản thân.",
-    "1-4-7": "Trống 1-4-7: thiếu trật tự cố định; tạo khung giờ tối thiểu.",
-    "1-2-3": "Trống 1-2-3: thiếu kế hoạch dài; phác đầu ra 5–10 phút.",
-    "7-8-9": "Trống 7-8-9: chậm kích hoạt; đặt mốc báo cáo định kỳ."
+    "1-5-9": "Trống trục 1-5-9 (Dễ chần chừ/đứt quãng): đôi khi bạn chậm ở bước bắt đầu hoặc dễ bỏ dở khi mất hứng thú ban đầu. Cách bù hiệu quả nhất là chia việc thành các bước rất nhỏ và khóa lịch làm cố định.",
+    "3-5-7": "Trống trục 3-5-7 (Hoài nghi): bạn thường chỉ tin những gì có thể kiểm chứng rõ ràng. Điều này giúp bạn ít bị lừa, nhưng cũng hãy giữ tâm thế mở để không bỏ lỡ cơ hội mới chỉ vì chưa quen.",
+    "3-6-9": "Trống trục 3-6-9 (Dễ quên chi tiết): không nên dựa hoàn toàn vào trí nhớ tự nhiên. Hãy dùng checklist, ghi chú và lịch nhắc cố định để giảm sai sót vặt.",
+    "2-5-8": "Trống trục 2-5-8 (Nhạy với tác động): lời nói hoặc thái độ của người khác dễ làm bạn xao động hơn mức cần thiết. Hãy tập tách bạch giữa nhận xét công việc và giá trị cá nhân của bạn.",
+    "1-4-7": "Trống trục 1-4-7 (Thiếu trật tự cố định): bạn dễ làm theo cảm hứng và ngại các quy trình cứng. Hãy dựng một khung giờ tối thiểu cho những việc lặp lại quan trọng.",
+    "1-2-3": "Trống trục 1-2-3 (Thiếu kế hoạch dài): bạn có xu hướng bắt tay làm trước rồi mới sửa dần. Chỉ cần dành 5–10 phút phác thảo đầu ra trước khi làm sẽ tiết kiệm rất nhiều công sức.",
+    "7-8-9": "Trống trục 7-8-9 (Chậm kích hoạt): đôi khi bạn ngại mở màn nếu thiếu lực kéo từ bên ngoài. Đặt lịch báo cáo định kỳ hoặc có người đồng hành sẽ giúp bạn vào guồng nhanh hơn."
   }
 };
 
@@ -323,10 +443,10 @@ function render(profile) {
   latestSummary = [
     `Hồ sơ: ${profile.name || "Chưa đặt tên"} (${profile.dob}) | Xem: ${profile.refDate}`,
     `Số chủ đạo: ${ruling.display} | Năm cá nhân: ${cycles.personalYear} (${curWin.months}T: ${curWin.startDate} → ${curWin.endDate})`,
-    wf ? `Công việc & Tài chính: ${wf.role} | Dòng tiền: ${wf.money} | Chốt chặn: ${wf.guard}` : "",
-    dd ? `Nên làm: ${dd.do.join("; ")} | Nên tránh: ${dd.dont.join("; ")}` : "",
+    wf ? `Công việc: ${wf.role}\nTài chính: ${wf.money}\nChốt chặn: ${wf.guard}` : "",
+    dd ? `Năm cá nhân ${cycles.personalYear}: ${dd.summary}\nNên làm:\n- ${dd.do.join("\n- ")}\nNên tránh:\n- ${dd.dont.join("\n- ")}` : "",
     ...sections.map((s) => `[${s.ref}] ${s.text}`)
-  ].filter(Boolean).join("\n");
+  ].filter(Boolean).join("\n\n");
 
   $("#out").innerHTML = `
     <div class="card">
@@ -348,9 +468,9 @@ function render(profile) {
       <div class="section">
         <div class="ref">Vai trò & Đòn bẩy</div>
         <p>${wf.role}</p>
-        <div class="ref" style="margin-top:8px">Dòng tiền & Quyết định</div>
+        <div class="ref" style="margin-top:12px">Dòng tiền & Cách ra quyết định</div>
         <p>${wf.money}</p>
-        <div class="ref" style="margin-top:8px">Chốt chặn rủi ro</div>
+        <div class="ref" style="margin-top:12px">Chốt chặn rủi ro</div>
         <p>${wf.guard}</p>
       </div>
     </div>` : ""}
@@ -361,6 +481,7 @@ function render(profile) {
         <strong>Năm cá nhân ${cycles.personalYear} · Nên làm & Nên tránh</strong>
         <span class="sub" style="margin:0">${curWin.months} tháng (${curWin.startDate} → ${curWin.endDate})</span>
       </div>
+      <div class="lead">${dd.summary}</div>
       <div class="two-col">
         <div class="box do">
           <h3>Nên làm</h3>
