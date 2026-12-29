@@ -1,4 +1,4 @@
-const CACHE = "pythagoras-v1";
+const CACHE = "pythagoras-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./app.js"];
 
 self.addEventListener("install", (e) => {
