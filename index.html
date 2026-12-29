@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#12141a" />
-  <title>Pythagoras — Mốc Năm Cá Nhân</title>
+  <title>Pythagoras — Công việc, Tài chính & Năm Cá Nhân</title>
   <style>
     :root{
       --bg:#12141a; --surface:#181c24; --tile:#1e2430;
       --border:rgba(255,255,255,.08); --text:#eceff4; --muted:#9aa3b2;
-      --accent:#d8b98a; --ok:#6fb3b8;
+      --accent:#d8b98a; --ok:#6fb3b8; --warn:#d48c70;
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,sans-serif}
-    .wrap{max-width:860px;margin:0 auto;padding:24px 16px 72px}
+    .wrap{max-width:880px;margin:0 auto;padding:24px 16px 72px}
     h1{font-size:21px;margin:0 0 4px;font-weight:600}
     .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
@@ -23,11 +23,18 @@
     input{background:var(--tile);color:var(--text);padding:10px 12px}
     button{background:var(--accent);color:#12141a;font-weight:600;padding:10px 16px;cursor:pointer}
     button.ghost{background:var(--tile);color:var(--text);font-weight:500}
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
     .kpi{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:12px}
     .kpi b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
     .kpi span{font-size:12px;color:var(--muted)}
     .kpi small{display:block;font-size:11px;color:#dce2ec;margin-top:4px}
+    .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+    .box{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:14px}
+    .box h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+    .box.do h3{color:var(--ok)}
+    .box.dont h3{color:var(--warn)}
+    .box ul{margin:0;padding-left:18px;color:#dce2ec}
+    .box li{margin:5px 0}
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px}
     .cell{background:var(--tile);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-variant-numeric:tabular-nums}
     .cell .n{font-size:18px;font-weight:700}
@@ -60,8 +67,8 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Pythagoras — Mốc Năm Cá Nhân</h1>
-    <p class="sub">Khung tham chiếu TS. David A. Phillips · Giữ 11/2 · Bảng mốc 10/13 tháng theo ngày xem</p>
+    <h1>Pythagoras — Công việc, Tài chính & Năm Cá Nhân</h1>
+    <p class="sub">Khung tham chiếu TS. David A. Phillips · Giữ 11/2 · Mốc 10/13 tháng · Tập trung thực thi & dòng tiền</p>
 
     <div class="card">
       <div class="row">
@@ -112,30 +119,19 @@ function toDateObj(dStr, year) {
 
 function getPyWindow(py, refY) {
   const s = PY_SCHEDULE[py];
-  return {
-    ...s,
-    startDate: `${s.start}/${refY + s.startOffset}`,
-    endDate: `${s.end}/${refY + s.endOffset}`
-  };
+  return { ...s, startDate: `${s.start}/${refY + s.startOffset}`, endDate: `${s.end}/${refY + s.endOffset}` };
 }
 
 function getActivePy(y, m, d, refY, refM, refD) {
   const uDay = reduce1(d), uMonth = reduce1(m);
   const target = new Date(refY, refM - 1, refD);
-
   for (let candY = refY - 1; candY <= refY + 1; candY++) {
     const py = reduce1(uDay + uMonth + reduce1(candY));
     const s = PY_SCHEDULE[py];
     const start = toDateObj(s.start, candY + s.startOffset);
     const end = toDateObj(s.end, candY + s.endOffset);
     if (target >= start && target <= end) {
-      return {
-        py,
-        cycleYear: candY,
-        ...s,
-        startDate: `${s.start}/${candY + s.startOffset}`,
-        endDate: `${s.end}/${candY + s.endOffset}`
-      };
+      return { py, cycleYear: candY, ...s, startDate: `${s.start}/${candY + s.startOffset}`, endDate: `${s.end}/${candY + s.endOffset}` };
     }
   }
   const py = reduce1(uDay + uMonth + reduce1(refY));
@@ -200,19 +196,72 @@ function calcCycles(y, m, d, refY, refM, refD) {
   return { personalYear, personalMonth, personalDay, active, years };
 }
 
+const WORK_FINANCE = {
+  2:  { role: "Điều phối, đối tác, hậu cần, giữ nhịp đội ngũ.", money: "Hợp dòng tiền đều từ hợp đồng dài hạn; tránh góp vốn mơ hồ.", guard: "Chốt điều khoản & quyền quyết định bằng văn bản trước khi xuống tiền." },
+  3:  { role: "Định vị thương hiệu, truyền thông, mở rộng thị trường.", money: "Dễ tạo doanh thu nhanh theo chiến dịch nhưng hao phí nếu thiếu kiểm soát.", guard: "Khóa ngân sách marketing theo % doanh thu thực thu." },
+  4:  { role: "Vận hành chuẩn, tối ưu chi phí, xây hệ thống.", money: "Tích lũy bền nhờ kỷ luật; dễ lỡ nhịp nếu quá sợ rủi ro.", guard: "Dành quỹ thử nghiệm nhỏ có giới hạn để không bị tụt công nghệ/thị trường." },
+  5:  { role: "Phát triển kênh mới, xử lý biến động, mở rộng tệp.", money: "Biên độ lên xuống rộng; hợp xoay vòng ngắn hạn hơn chôn vốn dài.", guard: "Không dồn toàn bộ thanh khoản vào 1 kèo biến động cao." },
+  6:  { role: "Chăm sóc khách hàng, chất lượng sản phẩm, giữ uy tín.", money: "Dòng tiền từ khách cũ & giới thiệu; dễ âm lợi nhuận vì ưu đãi quá tay.", guard: "Kiểm soát chiết khấu, công nợ và chi phí hậu mãi." },
+  7:  { role: "Nghiên cứu, kiểm toán nội bộ, tái cấu trúc mô hình.", money: "Nên ưu tiên bảo toàn vốn & giảm đòn bẩy hơn săn lợi nhuận nóng.", guard: "Tránh tin lời rủ rê đầu tư thiếu số liệu kiểm chứng." },
+  8:  { role: "Điều hành trực tiếp, thương lượng lớn, quản trị vốn.", money: "Nhạy với quy mô & đòn bẩy tài chính; dễ trả giá nếu mất thanh khoản.", guard: "Luôn giữ đệm tiền mặt dự phòng và rà soát công nợ định kỳ." },
+  9:  { role: "Tái cơ cấu danh mục, chốt dự án, mở rộng tầm nhìn.", money: "Hợp thu hồi vốn, thanh lý mảng kém hiệu quả, giảm nợ.", guard: "Tránh mở chuỗi chi nhánh/dòng sản phẩm mới khi chưa dọn xong mảng cũ." },
+  10: { role: "Tiên phong mở hướng, dẫn dắt mũi nhọn.", money: "Có sức bật khi tập trung đúng 1 sản phẩm/thị trường chủ lực.", guard: "Cắt bớt dự án phụ gây phân tán dòng tiền." },
+  11: { role: "Định hướng chiến lược, đọc tín hiệu thị trường sớm.", money: "Dễ biến động tâm lý khi thị trường rung lắc; cần tách cảm xúc khỏi lệnh tiền.", guard: "Dùng quy tắc chốt lời/cắt lỗ cứng và có người kiểm soát số liệu." },
+  22: { role: "Kiến trúc hệ thống lớn, liên kết chuỗi cung ứng.", money: "Tiềm năng quy mô cao nhưng áp lực vốn & nhân sự rất lớn.", guard: "Chia giai đoạn giải ngân theo cột mốc nghiệm thu thực tế." }
+};
+
+const PY_DO_DONT = {
+  1: {
+    do: ["Mở đầu dự án/sản phẩm mới có giới hạn ngân sách", "Chốt lại định vị & KPI cho chu kỳ 9 năm", "Thử nghiệm kênh bán mới để đo phản hồi"],
+    dont: ["Ôm dàn trải nhiều mảng cùng lúc", "Vay nợ lớn khi chưa có dòng tiền nền", "Bỏ qua khâu kiểm thử thị trường"]
+  },
+  2: {
+    do: ["Củng cố quan hệ đại lý, đối tác, khách hàng cốt lõi", "Đàm phán lại điều khoản, chiết khấu, lịch thanh toán", "Xây tài liệu/quy trình phối hợp nội bộ"],
+    dont: ["Đơn thương độc mã ép tiến độ cực đoan", "Dễ dãi công nợ vì ngại mất lòng", "Quyết định vốn lớn trong lúc căng thẳng"]
+  },
+  3: {
+    do: ["Đẩy truyền thông, giới thiệu, mở rộng mạng lưới", "Đóng gói thông điệp bán hàng rõ ràng, dễ hiểu", "Đầu tư học kỹ năng thương mại/công cụ mới"],
+    dont: ["Tung nhiều sản phẩm cùng lúc làm loãng nguồn lực", "Chi vượt ngân sách vì cảm hứng nhất thời", "Bỏ bê khâu chốt sổ & giao hàng"]
+  },
+  4: {
+    do: ["Siết quy trình, chuẩn hóa kho/đơn/chi phí", "Rà soát biên lợi nhuận, thuế, pháp lý, hợp đồng", "Tích lũy dự phòng & đào tạo đội ngũ"],
+    dont: ["Mở rộng nóng hoặc dùng đòn bẩy cao", "Cố chấp giữ cách làm cũ đã lỗ", "Bỏ qua sức khỏe vì làm việc quá tải"]
+  },
+  5: {
+    do: ["Tái cơ cấu kênh phân phối, thích ứng nhanh với biến động", "Tối ưu vòng quay hàng tồn và dòng tiền ngắn hạn", "Thử nghiệm thị trường ngách có điểm dừng"],
+    dont: ["Chôn vốn dài hạn vào tài sản kém thanh khoản", "Đổi chiến lược liên tục chưa đủ dữ liệu đo", "Giao dịch thiếu kiểm chứng pháp lý/đối tác"]
+  },
+  6: {
+    do: ["Nâng chuẩn chất lượng, bảo hành, chăm sóc khách cũ", "Xây niềm tin dài hạn & văn hóa đội ngũ", "Cân đối chi tiêu gia đình – doanh nghiệp"],
+    dont: ["Bán phá giá hoặc gánh hộ rủi ro của đối tác", "Quên tách bạch tài khoản cá nhân và kinh doanh", "Nhận việc vượt năng lực bàn giao"]
+  },
+  7: {
+    do: ["Kiểm toán lại toàn bộ mô hình, chi phí ẩn, tồn kho", "Cắt mảng kém hiệu quả, giảm nợ vay", "Dành thời gian tái tạo năng lượng & cập nhật kiến thức"],
+    dont: ["Đầu tư theo tin đồn/FOMO", "Mở rộng quy mô ồ ạt", "Khép kín tới mức bỏ qua cảnh báo rủi ro từ cộng sự"]
+  },
+  8: {
+    do: ["Tối ưu quy mô, đàm phán thương vụ lớn, quản trị lợi nhuận", "Thiết lập hệ thống đo lường & phân quyền rõ ràng", "Chốt cơ chế chia lợi nhuận/thưởng theo hiệu quả"],
+    dont: ["Quên đệm thanh khoản khi mở rộng", "Siết nhân sự/đối tác cực đoan gây đứt gãy chuỗi", "Đánh cược tất tay vào 1 kèo"]
+  },
+  9: {
+    do: ["Thu hồi công nợ, xử lý hàng tồn, đóng dự án cũ", "Tri ân khách hàng/đối tác đồng hành lâu năm", "Chuẩn bị mặt bằng & ngân sách cho chu kỳ mới"],
+    dont: ["Ký cam kết dài hạn nặng gánh trước khi dọn xong cũ", "Nuôi tiếp các khoản lỗ kéo dài", "Trì hoãn quyết toán"]
+  }
+};
+
 const KB = {
   ruling: {
-    2: { core: "Kết nối, lắng nghe, phối hợp và giữ nhịp cân bằng.", behavior: "Đọc sắc thái cảm xúc tốt, hợp điều phối/hậu cần.", risk: "Dễ cả nể, nhận phần thiệt.", action: "Chốt ranh giới rõ từ đầu." },
-    3: { core: "Tư duy nhanh, diễn đạt, liên kết ý tưởng.", behavior: "Học nhanh, tạo lực đẩy tinh thần.", risk: "Dễ tán lực, nói nhiều hơn làm.", action: "Khóa 1 đầu ra theo tuần." },
-    4: { core: "Kỷ luật, cấu trúc, độ bền và quy trình.", behavior: "Làm chắc tay, giữ cam kết tốt.", risk: "Cứng nhắc, chậm đổi hướng.", action: "Tách nguyên tắc khỏi thử nghiệm." },
-    5: { core: "Trải nghiệm, thích ứng, tự do trước biến động.", behavior: "Xoay xở nhanh, hợp pha mở rộng.", risk: "Dễ chán, thiếu neo dài hạn.", action: "Giữ kỷ luật tối thiểu ở 1–2 việc." },
-    6: { core: "Trách nhiệm, chăm sóc, thẩm mỹ và tập thể.", behavior: "Lo xa, nhạy chất lượng hoàn thiện.", risk: "Làm thay rồi mệt mỏi.", action: "Phân biệt hỗ trợ và gánh hộ." },
-    7: { core: "Quan sát, kiểm chứng, chiều sâu chuyên môn.", behavior: "Ít theo đám đông, bóc tách cơ chế.", risk: "Khép kín, hoài nghi thái quá.", action: "Giữ lịch tự học có thời hạn." },
-    8: { core: "Tổ chức, nguồn lực, tự chủ và chịu áp lực.", behavior: "Nhìn nhanh lợi ích–chi phí–nhân sự.", risk: "Nặng thắng–thua, siết quá chặt.", action: "Đo bằng chỉ số hệ thống, giao quyền." },
-    9: { core: "Bức tranh tổng thể, trách nhiệm và khép chu kỳ.", behavior: "Đồng cảm rộng, nhìn tầng giá trị.", risk: "Ôm đồm ngoài sức.", action: "Quy đổi tầm nhìn thành việc nhỏ." },
-    10: { core: "Độc lập khuếch đại: tiềm năng bứt phá phụ thuộc chọn mũi nhọn.", behavior: "Tự lập sớm, lực bật rõ khi tự quyết.", risk: "Phân tán hoặc dậm chân.", action: "Chọn 1 hướng ưu tiên 6–12 tháng." },
-    11: { core: "Nhạy cảm cao, trực giác mạnh, hướng giá trị sâu.", behavior: "Nắm bắt không khí/ý ngầm nhanh.", risk: "Căng thẳng thần kinh, tự áp lực.", action: "Neo vào sinh hoạt, vận động, đầu ra thực." },
-    22: { core: "Dựng khung lớn trên nền thực tế.", behavior: "Kết hợp tầm nhìn và tổ chức.", risk: "Quá tải hoặc trì trệ nếu làm đơn lẻ.", action: "Chia mốc nhỏ, tìm cộng sự bù trừ." }
+    2: "Kết nối, lắng nghe, phối hợp và giữ nhịp cân bằng.",
+    3: "Tư duy nhanh, diễn đạt, liên kết ý tưởng.",
+    4: "Kỷ luật, cấu trúc, độ bền và quy trình.",
+    5: "Trải nghiệm, thích ứng, tự do trước biến động.",
+    6: "Trách nhiệm, chăm sóc, thẩm mỹ và tập thể.",
+    7: "Quan sát, kiểm chứng, chiều sâu chuyên môn.",
+    8: "Tổ chức, nguồn lực, tự chủ và chịu áp lực.",
+    9: "Bức tranh tổng thể, trách nhiệm và khép chu kỳ.",
+    10: "Độc lập khuếch đại: tiềm năng bứt phá phụ thuộc chọn mũi nhọn.",
+    11: "Nhạy cảm cao, trực giác mạnh, hướng giá trị sâu.",
+    22: "Dựng khung lớn trên nền thực tế."
   },
   pinnacle: {
     1: "Tự lập, mở hướng, dám đứng ra quyết định.",
@@ -245,17 +294,6 @@ const KB = {
     "1-4-7": "Trống 1-4-7: thiếu trật tự cố định; tạo khung giờ tối thiểu.",
     "1-2-3": "Trống 1-2-3: thiếu kế hoạch dài; phác đầu ra 5–10 phút.",
     "7-8-9": "Trống 7-8-9: chậm kích hoạt; đặt mốc báo cáo định kỳ."
-  },
-  personalYear: {
-    1: "Mở chu kỳ: hợp khởi động, thử nghiệm có giới hạn.",
-    2: "Tích lũy & phối hợp: củng cố quan hệ, chuẩn bị nền.",
-    3: "Mở rộng & kết nối: học kỹ năng mới, truyền thông.",
-    4: "Siết nền & kiểm tra: rà soát chi phí, quy trình, sức khỏe.",
-    5: "Biến động & thích ứng: giữ kỷ luật tối thiểu trước quyết định nhanh.",
-    6: "Trách nhiệm & hoàn thiện: chăm sản phẩm, gia đình, uy tín.",
-    7: "Thu gọn & đánh giá: kiểm chứng lại, nghỉ phục hồi.",
-    8: "Quản trị & bứt phá: đẩy tự chủ, cấu trúc tài chính.",
-    9: "Chốt chu kỳ: dọn tồn đọng, đóng việc cũ."
   }
 };
 
@@ -270,50 +308,25 @@ function render(profile) {
   const cycles = calcCycles(y, m, d, ry, rm, rd);
   const curWin = cycles.active;
 
-  const sections = [];
-  const r = KB.ruling[ruling.value];
-  if (r) {
-    sections.push({
-      ref: `Số chủ đạo ${ruling.display}`,
-      lines: [
-        `Bản chất: ${r.core}`,
-        `Biểu hiện: ${r.behavior}`,
-        `Điểm dễ trượt: ${r.risk}`,
-        `Cách áp dụng: ${r.action}`
-      ]
-    });
-  }
-
+  const wf = WORK_FINANCE[ruling.value] || WORK_FINANCE[ruling.base];
+  const dd = PY_DO_DONT[cycles.personalYear];
   const curPin = pinnacles.find((p) => p.now);
-  if (curPin) {
-    sections.push({
-      ref: `Đỉnh cao hiện tại · Đỉnh ${curPin.idx} (${curPin.range})`,
-      lines: [`Số ${curPin.val}: ${KB.pinnacle[curPin.val] || ""}`]
-    });
-  }
 
-  chart.present.forEach((a) => {
-    if (KB.arrows[a.id]) sections.push({ ref: `Mũi tên có · ${a.name} (${a.id})`, lines: [KB.arrows[a.id]] });
-  });
-  chart.missing.forEach((a) => {
-    if (KB.missingArrows[a.id]) sections.push({ ref: `Mũi tên trống · ${a.id}`, lines: [KB.missingArrows[a.id]] });
-  });
-
-  sections.push({
-    ref: `Năm cá nhân ${cycles.personalYear} · ${curWin.months} tháng (${curWin.startDate} → ${curWin.endDate})`,
-    lines: [
-      `Quy ước bảng: ${curWin.label} đến ${curWin.endLabel}.`,
-      KB.personalYear[cycles.personalYear] || ""
-    ]
-  });
+  const sections = [];
+  if (KB.ruling[ruling.value]) sections.push({ ref: `Số chủ đạo ${ruling.display}`, text: KB.ruling[ruling.value] });
+  if (curPin) sections.push({ ref: `Đỉnh cao hiện tại · Đỉnh ${curPin.idx} (${curPin.range})`, text: `Số ${curPin.val}: ${KB.pinnacle[curPin.val] || ""}` });
+  chart.present.forEach((a) => { if (KB.arrows[a.id]) sections.push({ ref: `Mũi tên có · ${a.name} (${a.id})`, text: KB.arrows[a.id] }); });
+  chart.missing.forEach((a) => { if (KB.missingArrows[a.id]) sections.push({ ref: `Mũi tên trống · ${a.id}`, text: KB.missingArrows[a.id] }); });
 
   const layout = [3, 6, 9, 2, 5, 8, 1, 4, 7];
 
   latestSummary = [
-    `Hồ sơ: ${profile.name || "Chưa đặt tên"} (${profile.dob}) | Xem ngày: ${profile.refDate}`,
-    `Số chủ đạo: ${ruling.display} | Năm cá nhân: ${cycles.personalYear} (${curWin.months} tháng: ${curWin.startDate} → ${curWin.endDate})`,
-    ...sections.map((s) => `[${s.ref}] ${s.lines.join(" ")}`)
-  ].join("\n");
+    `Hồ sơ: ${profile.name || "Chưa đặt tên"} (${profile.dob}) | Xem: ${profile.refDate}`,
+    `Số chủ đạo: ${ruling.display} | Năm cá nhân: ${cycles.personalYear} (${curWin.months}T: ${curWin.startDate} → ${curWin.endDate})`,
+    wf ? `Công việc & Tài chính: ${wf.role} | Dòng tiền: ${wf.money} | Chốt chặn: ${wf.guard}` : "",
+    dd ? `Nên làm: ${dd.do.join("; ")} | Nên tránh: ${dd.dont.join("; ")}` : "",
+    ...sections.map((s) => `[${s.ref}] ${s.text}`)
+  ].filter(Boolean).join("\n");
 
   $("#out").innerHTML = `
     <div class="card">
@@ -328,6 +341,37 @@ function render(profile) {
         <div class="kpi"><b>${cycles.personalDay}</b><span>Ngày cá nhân</span></div>
       </div>
     </div>
+
+    ${wf ? `
+    <div class="card">
+      <strong>Lời khuyên Công việc & Tài chính (theo Số chủ đạo ${ruling.display})</strong>
+      <div class="section">
+        <div class="ref">Vai trò & Đòn bẩy</div>
+        <p>${wf.role}</p>
+        <div class="ref" style="margin-top:8px">Dòng tiền & Quyết định</div>
+        <p>${wf.money}</p>
+        <div class="ref" style="margin-top:8px">Chốt chặn rủi ro</div>
+        <p>${wf.guard}</p>
+      </div>
+    </div>` : ""}
+
+    ${dd ? `
+    <div class="card">
+      <div class="meta">
+        <strong>Năm cá nhân ${cycles.personalYear} · Nên làm & Nên tránh</strong>
+        <span class="sub" style="margin:0">${curWin.months} tháng (${curWin.startDate} → ${curWin.endDate})</span>
+      </div>
+      <div class="two-col">
+        <div class="box do">
+          <h3>Nên làm</h3>
+          <ul>${dd.do.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="box dont">
+          <h3>Nên tránh</h3>
+          <ul>${dd.dont.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div>
+    </div>` : ""}
 
     <div class="card">
       <strong>4 Đỉnh cao cuộc đời (Pinnacles)</strong>
@@ -367,7 +411,7 @@ function render(profile) {
     </div>
 
     <div class="card">
-      <strong>Bảng mốc thời gian Năm cá nhân (theo bảng cập nhật)</strong>
+      <strong>Bảng mốc thời gian Năm cá nhân (10/13 tháng)</strong>
       <table>
         <thead>
           <tr><th>Năm số</th><th>Ngày bắt đầu</th><th>Ngày kết thúc</th><th>Kéo dài trong</th></tr>
@@ -388,16 +432,8 @@ function render(profile) {
     </div>
 
     <div class="card">
-      <div class="meta">
-        <strong>Luận giải chi tiết (${sections.length} khối có căn cứ)</strong>
-        <span class="sub" style="margin:0">Không suy diễn ngoài thẻ dữ liệu</span>
-      </div>
-      ${sections.map((s) => `
-        <div class="section">
-          <div class="ref">${s.ref}</div>
-          ${s.lines.map((line) => `<p>${line}</p>`).join("")}
-        </div>
-      `).join("")}
+      <strong>Căn cứ cấu trúc & mũi tên</strong>
+      ${sections.map((s) => `<div class="section"><div class="ref">${s.ref}</div><p>${s.text}</p></div>`).join("")}
     </div>
   `;
 }
