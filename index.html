@@ -4,8 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#12141a" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <title>Pythagoras Offline</title>
+  <title>Pythagoras — Đầy đủ</title>
   <style>
     :root{
       --bg:#12141a; --surface:#181c24; --tile:#1e2430;
@@ -14,7 +13,7 @@
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,sans-serif}
-    .wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+    .wrap{max-width:780px;margin:0 auto;padding:24px 16px 64px}
     h1{font-size:20px;margin:0 0 4px;font-weight:600}
     .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
@@ -31,24 +30,29 @@
     .cell{background:var(--tile);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-variant-numeric:tabular-nums}
     .cell .n{font-size:18px;font-weight:700}
     .cell .c{font-size:11px;color:var(--accent);min-height:16px}
-    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
     .tag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:var(--tile)}
     .tag.ok{border-color:rgba(111,179,184,.45);color:var(--ok)}
     .tag.miss{color:var(--muted)}
-    .claim{border-left:2px solid var(--accent);padding:4px 0 4px 12px;margin:10px 0}
-    .claim .ref{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+    .pinnacles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+    .pin{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:12px;font-variant-numeric:tabular-nums}
+    .pin.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+    .pin b{font-size:20px;color:var(--accent)}
+    .pin .age{font-size:12px;color:var(--muted);margin-top:2px}
+    .pin .desc{font-size:13px;margin-top:6px;line-height:1.45}
     .cycle{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:10px}
     .yr{background:var(--tile);border:1px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
     .yr.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-    .warn{color:var(--muted);font-size:13px}
+    .claim{border-left:2px solid var(--accent);padding:6px 0 6px 12px;margin:12px 0}
+    .claim .ref{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
     .hist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .chip{background:var(--tile);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Pythagoras Offline</h1>
-    <p class="sub">Khung tham chiếu Pythagoras (TS. David A. Phillips) · Chạy 100% cục bộ · Luận giải bám căn cứ</p>
+    <h1>Pythagoras — Bản Đầy Đủ</h1>
+    <p class="sub">Khung TS. David A. Phillips · Số chủ đạo · 4 Đỉnh cao · Biểu đồ 3×3 · Chu kỳ 9 năm</p>
 
     <div class="card">
       <div class="row">
@@ -68,6 +72,261 @@
 
     <div id="out"></div>
   </div>
-  <script src="./app.js"></script>
+
+<script>
+// Gỡ service worker cũ để không bị kẹt cache
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
+}
+
+const $ = (s) => document.querySelector(s);
+const sumDigits = (str) => [...String(str)].filter((c) => /\d/.test(c)).reduce((a, b) => a + Number(b), 0);
+const reduce1 = (n) => { while (n > 9) n = sumDigits(n); return n; };
+const reducePin = (n) => { while (n > 9 && ![10, 11].includes(n)) n = sumDigits(n); return n === 10 ? 1 : n; };
+
+function calcRulingNumber(y, m, d) {
+  const total = sumDigits(`${d}${m}${y}`);
+  if ([10, 11, 22].includes(total)) {
+    return { value: total, base: total === 11 ? 2 : total === 22 ? 4 : 10, display: total === 11 ? "11/2" : total === 22 ? "22/4" : "10" };
+  }
+  let cur = total;
+  while (cur > 9 && ![11, 22].includes(cur)) cur = sumDigits(cur);
+  return { value: cur, base: cur === 11 ? 2 : cur === 22 ? 4 : cur, display: cur === 11 ? "11/2" : cur === 22 ? "22/4" : String(cur) };
+}
+
+function calcPinnacles(y, m, d, rulingBase, refY) {
+  const rm = reduce1(m);
+  const rd = reduce1(d);
+  const ry = reduce1(y);
+  const age1 = 36 - (rulingBase === 10 ? 1 : rulingBase);
+  const age2 = age1 + 9;
+  const age3 = age2 + 9;
+  const curAge = refY - y;
+
+  const p1 = reducePin(rm + rd);
+  const p2 = reducePin(rd + ry);
+  const p3 = reducePin(p1 + p2);
+  const p4 = reducePin(rm + ry);
+
+  return [
+    { idx: 1, val: p1, range: `0 – ${age1} tuổi`, now: curAge <= age1 },
+    { idx: 2, val: p2, range: `${age1 + 1} – ${age2} tuổi`, now: curAge > age1 && curAge <= age2 },
+    { idx: 3, val: p3, range: `${age2 + 1} – ${age3} tuổi`, now: curAge > age2 && curAge <= age3 },
+    { idx: 4, val: p4, range: `Từ ${age3 + 1} tuổi trở đi`, now: curAge > age3 }
+  ];
+}
+
+function calcBirthChart(y, m, d) {
+  const digits = [...`${d}${m}${y}`].map(Number).filter((n) => n >= 1 && n <= 9);
+  const counts = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [i + 1, 0]));
+  digits.forEach((n) => (counts[n] += 1));
+
+  const ARROWS = [
+    { id: "1-5-9", name: "Quyết tâm", cells: [1, 5, 9] },
+    { id: "3-5-7", name: "Tâm linh", cells: [3, 5, 7] },
+    { id: "3-6-9", name: "Trí tuệ", cells: [3, 6, 9] },
+    { id: "2-5-8", name: "Cân bằng cảm xúc", cells: [2, 5, 8] },
+    { id: "1-4-7", name: "Thực tế", cells: [1, 4, 7] },
+    { id: "1-2-3", name: "Kế hoạch", cells: [1, 2, 3] },
+    { id: "7-8-9", name: "Hoạt động", cells: [7, 8, 9] },
+    { id: "2-4-6", name: "Nhạy bén", cells: [2, 4, 6] }
+  ];
+
+  const present = ARROWS.filter((a) => a.cells.every((n) => counts[n] > 0));
+  const missing = ARROWS.filter((a) => a.cells.every((n) => counts[n] === 0));
+  return { counts, present, missing };
+}
+
+function calcCycles(y, m, d, refY, refM, refD) {
+  const uDay = reduce1(d);
+  const uMonth = reduce1(m);
+  const personalYear = reduce1(uDay + uMonth + reduce1(refY));
+  const personalMonth = reduce1(personalYear + uMonth);
+  const personalDay = reduce1(personalMonth + uDay);
+  const years = Array.from({ length: 9 }, (_, i) => {
+    const yr = refY - 4 + i;
+    return { yr, val: reduce1(uDay + uMonth + reduce1(yr)), now: yr === refY };
+  });
+  return { personalYear, personalMonth, personalDay, years };
+}
+
+const KB = {
+  ruling: {
+    2: "Cốt lõi: Kết nối, lắng nghe và làm việc theo nhóm. Điểm mạnh: Tinh tế, giữ hòa khí tốt, hợp vai trò hỗ trợ/điều phối. Điểm nghẽn: Dễ cả nể, hay bị cảm xúc người khác kéo theo. Thực tế: Rèn thói quen nói 'không' rõ ràng và chốt ranh giới công việc.",
+    3: "Cốt lõi: Tư duy nhanh, diễn đạt và sáng tạo. Điểm mạnh: Nhạy bén thông tin, học nhanh, dễ tạo không khí. Điểm nghẽn: Dễ nói nhiều hơn làm hoặc phân tâm khi mất hứng. Thực tế: Gắn ý tưởng với deadline cụ thể.",
+    4: "Cốt lõi: Thực tế, kỷ luật và xây nền tảng. Điểm mạnh: Làm việc chắc chắn, đáng tin, giỏi quy trình và kỹ thuật. Điểm nghẽn: Dễ cứng nhắc, ngại thay đổi đột ngột. Thực tế: Đặt mục tiêu từng bước rõ ràng, tránh ôm đồm quá nhiều hướng.",
+    5: "Cốt lõi: Tự do, trải nghiệm và thích ứng. Điểm mạnh: Linh hoạt, xoay xở tốt, không ngại cái mới. Điểm nghẽn: Dễ chán, khó giữ kỷ luật dài hạn nếu môi trường gò bó. Thực tế: Tự tạo khoảng không trong lịch trình.",
+    6: "Cốt lõi: Trách nhiệm, chăm sóc và cân bằng. Điểm mạnh: Tận tâm, có mắt thẩm mỹ, giỏi lo liệu cho tập thể/gia đình. Điểm nghẽn: Dễ lo bao đồng, ôm việc rồi tự thấy thiệt thòi. Thực tế: Phân biệt rõ giữa giúp đỡ và làm thay.",
+    7: "Cốt lõi: Quan sát, kiểm chứng và chiều sâu. Điểm mạnh: Tự học tốt, thích đi tới tận gốc vấn đề, ít bị dắt mũi. Điểm nghẽn: Dễ khép kín, hay tự nghi ngờ hoặc trả giá qua trải nghiệm thực tế. Thực tế: Dành thời gian riêng để nạp năng lượng.",
+    8: "Cốt lõi: Tổ chức, nguồn lực và tính độc lập. Điểm mạnh: Nhìn được giá trị thực tế, chịu áp lực tốt, hợp quản trị/kinh doanh. Điểm nghẽn: Dễ cứng đầu, giữ áp lực một mình hoặc quá nặng đúng-sai. Thực tế: Học cách ủy quyền.",
+    9: "Cốt lõi: Tầm nhìn rộng, lý tưởng và trách nhiệm cộng đồng. Điểm mạnh: Nghĩ lớn, dễ đồng cảm, có tinh thần phụng sự. Điểm nghẽn: Dễ thất vọng khi thực tế không như kỳ vọng. Thực tế: Chia nhỏ lý tưởng thành việc làm được trong tuần.",
+    10: "Cốt lõi: Độc lập, linh hoạt và tiềm năng bứt phá. Điểm mạnh: Dễ thích nghi, có sức bật khi chọn đúng môi trường. Điểm nghẽn: Dễ đi lòng vòng nếu thiếu mục tiêu lớn. Thực tế: Chọn 1 mũi nhọn đủ thách thức thay vì rải sức.",
+    11: "Cốt lõi: Nhạy cảm cao, trực giác mạnh và hướng tới giá trị sâu. Điểm mạnh: Bắt tín hiệu nhanh, có sức ảnh hưởng tinh thần tốt. Điểm nghẽn: Dễ căng thẳng thần kinh, tự tạo áp lực nội tâm. Thực tế: Neo mình vào lịch sinh hoạt điều độ, vận động và đầu ra cụ thể.",
+    22: "Cốt lõi: Xây dựng hệ thống lớn trên nền thực tế. Điểm mạnh: Vừa có tầm nhìn vừa có khả năng tổ chức thực thi. Điểm nghẽn: Dễ quá tải hoặc ù lì nếu thiếu đội ngũ. Thực tế: Dựng khung từng giai đoạn nhỏ và tìm cộng sự bù khuyết."
+  },
+  pinnacle: {
+    1: "Giai đoạn khẳng định bản lĩnh cá nhân, tự lập và tự mở hướng đi riêng.",
+    2: "Giai đoạn học cách phối hợp, lắng nghe, phát triển nội lực và sự kiên nhẫn.",
+    3: "Giai đoạn mở rộng tư duy, học hỏi, giao tiếp và sáng tạo.",
+    4: "Giai đoạn củng cố nền tảng vật chất, kỷ luật và làm việc có hệ thống.",
+    5: "Giai đoạn dịch chuyển, mở rộng tự do và nhiều bước ngoặt thay đổi.",
+    6: "Giai đoạn tập trung vào trách nhiệm, gia đình, công việc cốt lõi và tạo giá trị.",
+    7: "Giai đoạn trải nghiệm sâu, tự học, kiểm chứng và gạn lọc lại hướng đi.",
+    8: "Giai đoạn tăng tốc độc lập, quản trị nguồn lực và gặt hái thành quả thực tế.",
+    9: "Giai đoạn tầm nhìn rộng, hoàn tất trách nhiệm lớn và phục vụ cộng đồng.",
+    10: "Giai đoạn bứt phá cá nhân mạnh nếu giữ được kỷ luật và trọng tâm.",
+    11: "Giai đoạn đòi hỏi trưởng thành về tinh thần, trực giác và kiểm soát áp lực nội tâm."
+  },
+  arrows: {
+    "1-5-9": "Mũi tên Quyết tâm (1-5-9): Bám mục tiêu dai dẳng khi đã chọn hướng. Cần tránh cố chấp khi hướng đi đã sai.",
+    "3-5-7": "Mũi tên Tâm linh (3-5-7): Nhạy với trải nghiệm tinh thần, thích tự kiểm chứng hơn nghe nói suông.",
+    "3-6-9": "Mũi tên Trí tuệ (3-6-9): Trí nhớ và tư duy hệ thống tốt. Dễ 'kẹt trong đầu' nếu thiếu vận động.",
+    "2-5-8": "Mũi tên Cân bằng cảm xúc (2-5-8): Điều tiết cảm xúc ổn, hiểu cả lý lẫn tình.",
+    "1-4-7": "Mũi tên Thực tế (1-4-7): Ưu tiên cái làm được ngay, giỏi xoay xở việc cụ thể.",
+    "1-2-3": "Mũi tên Kế hoạch (1-2-3): Thích sắp xếp trước khi làm. Tránh trì hoãn vì chờ hoàn hảo.",
+    "7-8-9": "Mũi tên Hoạt động (7-8-9): Năng lượng vận động và làm việc cao.",
+    "2-4-6": "Mũi tên Nhạy bén (2-4-6): Quan sát chi tiết và nắm thái độ người khác rất nhanh."
+  },
+  missingArrows: {
+    "1-5-9": "Trống 1-5-9 (Trì hoãn): Dễ chần chừ ở bước bắt đầu. Cách bù: Chia việc cực nhỏ và đặt lịch cố định.",
+    "3-5-7": "Trống 3-5-7 (Hoài nghi): Chỉ tin cái kiểm chứng được. Cách bù: Giữ tư duy mở nhưng vẫn kiểm chứng thực tế.",
+    "3-6-9": "Trống 3-6-9 (Dễ quên việc vặt): Cách bù: Ghi chú và dùng lịch nhắc thay vì nhớ bằng đầu.",
+    "2-5-8": "Trống 2-5-8 (Nhạy cảm): Dễ bị ảnh hưởng bởi lời nói người khác. Cách bù: Tách cảm xúc khỏi nhận xét công việc.",
+    "1-4-7": "Trống 1-4-7 (Thiếu trật tự): Dễ làm theo cảm hứng. Cách bù: Dùng checklist hằng ngày.",
+    "1-2-3": "Trống 1-2-3 (Thiếu kế hoạch): Dễ làm trước rồi sửa sau. Cách bù: Dành 5 phút phác khung.",
+    "7-8-9": "Trống 7-8-9 (Thụ động): Dễ ngại khởi động. Cách bù: Có người đồng hành hoặc deadline cứng."
+  },
+  repeats: {
+    1: { 2: "2 số 1: Diễn đạt rõ ràng, dễ cân bằng góc nhìn.", 3: "3 số 1: Dễ nói nhiều hoặc im lặng hẳn, cần học cách tiết chế." },
+    2: { 2: "2 số 2: Trực giác tốt, dễ hiểu cảm xúc người khác." },
+    3: { 2: "2 số 3: Trí tưởng tượng và tư duy nhanh nhạy." },
+    4: { 2: "2 số 4: Khả năng tổ chức, trật tự và bám quy trình rất cao." },
+    5: { 2: "2 số 5: Quyết tâm và khao khát tự do mạnh." },
+    7: { 2: "2 số 7: Thường học sâu qua trải nghiệm thực tế và bài học riêng." },
+    8: { 2: "2 số 8: Nhạy với tính độc lập, logic và năng lực quản trị." },
+    9: { 2: "2 số 9: Lý tưởng hóa cao, cần neo mục tiêu vào thực tế." }
+  },
+  personalYear: {
+    1: "Năm cá nhân 1 (Khởi đầu): Mở chu kỳ 9 năm mới. Hợp gieo hạt, thử nghiệm nhỏ, chốt định hướng.",
+    2: "Năm cá nhân 2 (Phát triển nội lực): Nhịp chậm lại để kết nối, học hỏi và kiên nhẫn chuẩn bị nền.",
+    3: "Năm cá nhân 3 (Mở rộng trí tuệ): Đầu óc sáng hơn, dễ học cái mới và mở rộng quan hệ.",
+    4: "Năm cá nhân 4 (Củng cố & kiểm tra): Siết kỷ luật, rà soát quy trình, tài chính và sức khỏe. Tránh mở rộng nóng.",
+    5: "Năm cá nhân 5 (Thay đổi & linh hoạt): Dễ có bước ngoặt, dịch chuyển. Giữ tỉnh táo trước quyết định bốc đồng.",
+    6: "Năm cá nhân 6 (Sáng tạo & trách nhiệm): Tập trung gia đình, công việc cốt lõi và tạo giá trị thực tế.",
+    7: "Năm cá nhân 7 (Thu gọn & đánh giá): Năm kiểm tra sức bền, học bài học cũ, nghỉ phục hồi. Hạn chế mạo hiểm.",
+    8: "Năm cá nhân 8 (Độc lập & gặt hái): Tăng tốc về tự chủ, tài chính và quản trị. Quyết đoán nhưng tính kỹ rủi ro.",
+    9: "Năm cá nhân 9 (Hoàn tất chu kỳ): Đỉnh/cuối chu kỳ 9 năm. Hợp chốt sổ, dọn dẹp tồn đọng."
+  }
+};
+
+function render(profile) {
+  const [y, m, d] = profile.dob.split("-").map(Number);
+  const [ry, rm, rd] = profile.refDate.split("-").map(Number);
+  const ruling = calcRulingNumber(y, m, d);
+  const pinnacles = calcPinnacles(y, m, d, ruling.base, ry);
+  const chart = calcBirthChart(y, m, d);
+  const cycles = calcCycles(y, m, d, ry, rm, rd);
+
+  const claims = [];
+  if (KB.ruling[ruling.value]) claims.push({ ref: `Số chủ đạo ${ruling.display}`, text: KB.ruling[ruling.value] });
+  pinnacles.filter((p) => p.now).forEach((p) => {
+    claims.push({ ref: `Đỉnh cao hiện tại · Đỉnh ${p.idx} (${p.range})`, text: `Số ${p.val}: ${KB.pinnacle[p.val] || ""}` });
+  });
+  Object.entries(chart.counts).forEach(([n, c]) => {
+    if (c >= 2 && KB.repeats[n]) {
+      const txt = KB.repeats[n][c] || KB.repeats[n][2];
+      if (txt) claims.push({ ref: `Số lặp trên biểu đồ · ${c} số ${n}`, text: txt });
+    }
+  });
+  chart.present.forEach((a) => { if (KB.arrows[a.id]) claims.push({ ref: `Mũi tên có · ${a.name} (${a.id})`, text: KB.arrows[a.id] }); });
+  chart.missing.forEach((a) => { if (KB.missingArrows[a.id]) claims.push({ ref: `Mũi tên trống · ${a.id}`, text: KB.missingArrows[a.id] }); });
+  if (KB.personalYear[cycles.personalYear]) claims.push({ ref: `Năm cá nhân ${cycles.personalYear} (${ry})`, text: KB.personalYear[cycles.personalYear] });
+
+  const layout = [3, 6, 9, 2, 5, 8, 1, 4, 7];
+
+  $("#out").innerHTML = `
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><b>${ruling.display}</b><span>Số chủ đạo</span></div>
+        <div class="kpi"><b>${cycles.personalYear}</b><span>Năm cá nhân (${ry})</span></div>
+        <div class="kpi"><b>${cycles.personalMonth}</b><span>Tháng cá nhân</span></div>
+        <div class="kpi"><b>${cycles.personalDay}</b><span>Ngày cá nhân</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>4 Đỉnh cao cuộc đời (Pinnacles)</strong>
+      <div class="pinnacles">
+        ${pinnacles.map((p) => `
+          <div class="pin ${p.now ? "now" : ""}">
+            <div>Đỉnh ${p.idx}: <b>${p.val}</b></div>
+            <div class="age">${p.range}${p.now ? " · Hiện tại" : ""}</div>
+            <div class="desc">${KB.pinnacle[p.val] || ""}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Biểu đồ ngày sinh (3×3)</strong>
+      <div class="grid3" style="margin-top:10px">
+        ${layout.map((n) => `<div class="cell"><div class="n">${n}</div><div class="c">${chart.counts[n] ? "×".repeat(chart.counts[n]) : "—"}</div></div>`).join("")}
+      </div>
+      <div class="tags">
+        ${chart.present.map((a) => `<span class="tag ok">Có: ${a.name} (${a.id})</span>`).join("")}
+        ${chart.missing.map((a) => `<span class="tag miss">Trống: ${a.id}</span>`).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Chu kỳ 9 năm</strong>
+      <div class="cycle">
+        ${cycles.years.map((x) => `<div class="yr ${x.now ? "now" : ""}"><div>${x.yr}</div><b>${x.val}</b></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Luận giải chi tiết (${claims.length} mục có căn cứ)</strong>
+      ${claims.map((c) => `<div class="claim"><div class="ref">${c.ref}</div><div>${c.text}</div></div>`).join("")}
+    </div>
+  `;
+}
+
+const STORAGE_KEY = "pythagoras_profiles_v1";
+const loadProfiles = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+function saveProfile(p) {
+  const list = [p, ...loadProfiles().filter((x) => !(x.dob === p.dob && x.name === p.name))].slice(0, 12);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  renderHistory();
+}
+function renderHistory() {
+  const list = loadProfiles();
+  $("#history").innerHTML = list.map((p, i) => `<button class="chip" data-i="${i}" type="button">${p.name || p.dob} (${p.dob})</button>`).join("");
+  document.querySelectorAll(".chip").forEach((el) => {
+    el.onclick = () => {
+      const p = list[Number(el.dataset.i)];
+      $("#name").value = p.name || "";
+      $("#dob").value = p.dob;
+      run(false);
+    };
+  });
+}
+
+function run(persist = true) {
+  const profile = {
+    name: $("#name").value.trim(),
+    dob: $("#dob").value,
+    refDate: $("#refDate").value || new Date().toISOString().slice(0, 10)
+  };
+  if (!profile.dob) return;
+  render(profile);
+  if (persist) saveProfile(profile);
+}
+
+$("#refDate").value = new Date().toISOString().slice(0, 10);
+$("#calcBtn").onclick = () => run(true);
+renderHistory();
+run(false);
+</script>
 </body>
 </html>
