@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#12141a" />
-  <title>Pythagoras — Bản Đọc Sâu</title>
+  <title>Pythagoras — Bản Đọc Sâu & Nghề Nghiệp</title>
   <style>
     :root{
       --bg:#12141a; --surface:#181c24; --tile:#1e2430;
@@ -20,7 +20,7 @@
     .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
     label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
     input,button{border-radius:10px;border:1px solid var(--border);font:inherit}
-    input{background:var(--tile);color:var(--text);padding:10px 12px}
+    input{background:var(--tile);color:var(--text);padding:10px 12px;min-width:150px}
     button{background:var(--accent);color:#12141a;font-weight:600;padding:10px 16px;cursor:pointer}
     button.ghost{background:var(--tile);color:var(--text);font-weight:500}
     .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
@@ -68,13 +68,25 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Pythagoras — Bản Đọc Sâu</h1>
-    <p class="sub">Đối chiếu Năm cá nhân theo ngày coi quẻ · Giữ 11/2 · Mốc 10/13 tháng</p>
+    <h1>Pythagoras — Bản Đọc Sâu & Nghề Nghiệp</h1>
+    <p class="sub">Đối chiếu Năm cá nhân theo ngày coi quẻ · Giữ 11/2 · Mốc 10/13 tháng · Lời khuyên theo nghề</p>
 
     <div class="card">
       <div class="row">
         <label>Tên / Hồ sơ
           <input id="name" type="text" placeholder="VD: Khách A" />
+        </label>
+        <label>Nghề nghiệp
+          <input id="career" type="text" list="careerList" placeholder="VD: Kinh doanh, Nông nghiệp..." />
+          <datalist id="careerList">
+            <option value="Kinh doanh / Phân phối"></option>
+            <option value="Nông nghiệp / Vật tư"></option>
+            <option value="Đầu tư / Tài chính"></option>
+            <option value="Quản lý / Điều hành"></option>
+            <option value="Kỹ thuật / Vận hành"></option>
+            <option value="Sáng tạo / Nội dung"></option>
+            <option value="Làm công / Chuyên môn"></option>
+          </datalist>
         </label>
         <label>Ngày sinh
           <input id="dob" type="date" value="1995-04-19" />
@@ -121,22 +133,17 @@ function getPyWindow(py, refY) {
   const s = PY_SCHEDULE[py];
   return { ...s, startDate: `${s.start}/${refY + s.startOffset}`, endDate: `${s.end}/${refY + s.endOffset}` };
 }
-
-// Ưu tiên khớp cửa sổ 10/13 tháng của năm coi quẻ (refY) trước, rồi mới xét refY-1 và refY+1
 function getActivePy(y, m, d, refY, refM, refD) {
   const uDay = reduce1(d), uMonth = reduce1(m);
   const target = new Date(refY, refM - 1, refD);
-  const order = [refY, refY - 1, refY + 1];
-
-  for (const candY of order) {
+  for (const candY of [refY, refY - 1, refY + 1]) {
     const py = reduce1(uDay + uMonth + reduce1(candY));
     const s = PY_SCHEDULE[py];
     const start = toDateObj(s.start, candY + s.startOffset);
     const end = toDateObj(s.end, candY + s.endOffset);
     if (target >= start && target <= end) {
       return {
-        py,
-        cycleYear: candY,
+        py, cycleYear: candY,
         matched: candY === refY ? "Khớp năm coi quẻ" : `Giao thời (${candY})`,
         ...s,
         startDate: `${s.start}/${candY + s.startOffset}`,
@@ -147,7 +154,6 @@ function getActivePy(y, m, d, refY, refM, refD) {
   const py = reduce1(uDay + uMonth + reduce1(refY));
   return { py, cycleYear: refY, matched: "Theo năm dương lịch", ...getPyWindow(py, refY) };
 }
-
 function calcRulingNumber(y, m, d) {
   const total = sumDigits(`${d}${m}${y}`);
   if ([10, 11, 22].includes(total)) {
@@ -189,7 +195,6 @@ function calcBirthChart(y, m, d) {
     missing: ARROWS.filter((a) => a.cells.every((n) => counts[n] === 0))
   };
 }
-
 function calcCycles(y, m, d, refY, refM, refD) {
   const uDay = reduce1(d), uMonth = reduce1(m);
   const active = getActivePy(y, m, d, refY, refM, refD);
@@ -197,8 +202,6 @@ function calcCycles(y, m, d, refY, refM, refD) {
   const personalYear = active.py;
   const personalMonth = reduce1(personalYear + uMonth);
   const personalDay = reduce1(personalMonth + uDay);
-
-  // Luôn neo dải 9 năm quanh refY (ngày coi quẻ)
   const years = Array.from({ length: 9 }, (_, i) => {
     const yr = refY - 4 + i;
     const val = reduce1(uDay + uMonth + reduce1(yr));
@@ -206,6 +209,68 @@ function calcCycles(y, m, d, refY, refM, refD) {
   });
   return { personalYear, calendarPy, personalMonth, personalDay, active, years };
 }
+
+function classifyCareer(raw) {
+  const s = (raw || "").toLowerCase();
+  if (!s.trim()) return null;
+  if (/nông|cây|phân|trồng|ruộng|vật tư|thủy sản|chăn nuôi/.test(s)) return "agri";
+  if (/đầu tư|tài chính|chứng|crypto|bds|bất động sản|ngân hàng|kế toán|vốn/.test(s)) return "finance";
+  if (/kinh doanh|bán|sales|thương mại|phân phối|đại lý|shop|cửa hàng/.test(s)) return "sales";
+  if (/quản lý|điều hành|giám đốc|ceo|founder|chủ|lãnh đạo|nhân sự/.test(s)) return "mgmt";
+  if (/kỹ thuật|it|dev|lập trình|kỹ sư|cơ khí|vận hành|qc|sản xuất/.test(s)) return "tech";
+  if (/sáng tạo|nội dung|content|marketing|thiết kế|design|truyền thông|media/.test(s)) return "creative";
+  return "general";
+}
+
+const CAREER_BASE = {
+  agri: {
+    label: "Nông nghiệp & Vật tư",
+    focus: "Độ trễ mùa vụ, công nợ theo vụ và độ tin cậy của điểm bán quyết định sống còn.",
+    trap: "Bán chịu tràn lan hoặc ôm tồn kho quá lớn khi thời tiết/giá đầu vào đảo chiều."
+  },
+  finance: {
+    label: "Đầu tư & Tài chính",
+    focus: "Quản trị vị thế, thanh khoản và kỷ luật cắt lỗ quan trọng hơn dự đoán đúng 1 nhịp.",
+    trap: "Dùng đòn bẩy theo cảm xúc hoặc mở rộng quy mô khi biên an toàn đã mỏng."
+  },
+  sales: {
+    label: "Kinh doanh & Phân phối",
+    focus: "Vòng quay hàng, biên lợi nhuận ròng sau chiết khấu và khả năng giữ chân kênh phân phối.",
+    trap: "Chạy doanh số bề nổi bằng giá rẻ làm thủng dòng tiền thực thu."
+  },
+  mgmt: {
+    label: "Quản lý & Điều hành",
+    focus: "Phân quyền rõ ràng, hệ thống đo lường và giữ nhịp đội ngũ khi áp lực tăng.",
+    trap: "Ôm hết quyết định nhỏ tới mức nghẽn cổ chai hoặc mất đệm tiền mặt."
+  },
+  tech: {
+    label: "Kỹ thuật & Vận hành",
+    focus: "Chuẩn hóa quy trình, giảm lỗi lặp lại và chuyển hóa năng lực chuyên môn thành tài sản dùng lại được.",
+    trap: "Tối ưu quá mức ở phần kỹ thuật nhưng bỏ qua bài toán chi phí và đầu ra thương mại."
+  },
+  creative: {
+    label: "Sáng tạo & Nội dung",
+    focus: "Độ đều đặn xuất bản, khả năng đóng gói góc nhìn riêng và quy đổi sự chú ý thành doanh thu thật.",
+    trap: "Chạy theo trend ngắn hạn gây kiệt sức mà không tích lũy tệp khách hàng cốt lõi."
+  },
+  general: {
+    label: "Chuyên môn & Nghề nghiệp chung",
+    focus: "Tích lũy năng lực có thể định giá thị trường và giữ nhịp thu nhập ổn định.",
+    trap: "Làm việc theo quán tính mà không rà soát lại đòn bẩy thu nhập hằng năm."
+  }
+};
+
+const CAREER_PY_TILT = {
+  1: "Năm 1: Ưu tiên mở thử nghiệm nhỏ có trần chi phí, đừng dồn toàn lực ngay tháng đầu.",
+  2: "Năm 2: Tập trung đàm phán lại điều khoản, giữ khách cũ và siết hợp đồng/công nợ.",
+  3: "Năm 3: Đẩy truyền thông, giới thiệu và đóng gói lại cách trình bày giá trị.",
+  4: "Năm 4: Siết sổ sách, tồn kho, quy trình và pháp lý; hạn chế mở rộng nóng.",
+  5: "Năm 5: Linh hoạt đổi kênh/cách tiếp cận, giữ tỷ trọng tiền mặt để xoay xở.",
+  6: "Năm 6: Nâng chuẩn chất lượng, hậu mãi và uy tín thương hiệu; tránh bán phá giá.",
+  7: "Năm 7: Kiểm toán lại từng mảng lời/lỗ, cắt phần rò rỉ, giảm nợ và nạp lại chuyên môn.",
+  8: "Năm 8: Tối ưu quy mô, thương lượng lớn và phân quyền rõ ràng nhưng luôn giữ đệm vốn.",
+  9: "Năm 9: Thu hồi công nợ, giải phóng tồn đọng, chốt sổ trước khi mở chu kỳ mới."
+};
 
 const WORK_FINANCE = {
   2:  { role: "Điều phối, đối tác, hậu cần, giữ nhịp đội ngũ.", money: "Hợp dòng tiền đều từ hợp đồng dài hạn; tránh góp vốn mơ hồ.", guard: "Chốt điều khoản & quyền quyết định bằng văn bản trước khi xuống tiền." },
@@ -295,6 +360,9 @@ function render(profile) {
   const wf = WORK_FINANCE[ruling.value] || WORK_FINANCE[ruling.base];
   const dd = PY_DO_DONT[cycles.personalYear];
   const curPin = pinnacles.find((p) => p.now);
+  const cKey = classifyCareer(profile.career);
+  const cBase = cKey ? CAREER_BASE[cKey] : null;
+  const cTilt = CAREER_PY_TILT[cycles.personalYear];
 
   const sections = [];
   if (KB.ruling[ruling.value]) sections.push({ ref: `Số chủ đạo ${ruling.display}`, text: KB.ruling[ruling.value] });
@@ -305,8 +373,9 @@ function render(profile) {
   const layout = [3, 6, 9, 2, 5, 8, 1, 4, 7];
 
   latestSummary = [
-    `Hồ sơ: ${profile.name || "Chưa đặt tên"} (${profile.dob}) | Ngày coi quẻ: ${profile.refDate}`,
-    `Số chủ đạo: ${ruling.display} | Năm cá nhân đối chiếu: ${cycles.personalYear} (${curWin.matched}, ${curWin.months}T: ${curWin.startDate} → ${curWin.endDate}) | PY dương lịch ${ry}: ${cycles.calendarPy}`,
+    `Hồ sơ: ${profile.name || "Chưa đặt tên"} (${profile.dob}) | Nghề: ${profile.career || "Chưa nhập"} | Ngày coi quẻ: ${profile.refDate}`,
+    `Số chủ đạo: ${ruling.display} | Năm cá nhân: ${cycles.personalYear} (${curWin.matched}, ${curWin.months}T: ${curWin.startDate} → ${curWin.endDate})`,
+    cBase ? `Theo nghề (${profile.career} · ${cBase.label}): ${cBase.focus} Bẫy cần tránh: ${cBase.trap} ${cTilt}` : "",
     wf ? `Công việc & Tài chính: ${wf.role} | Dòng tiền: ${wf.money} | Chốt chặn: ${wf.guard}` : "",
     dd ? `Nên làm: ${dd.do.join("; ")} | Nên tránh: ${dd.dont.join("; ")}` : "",
     ...sections.map((s) => `[${s.ref}] ${s.text}`)
@@ -326,6 +395,19 @@ function render(profile) {
         <div class="kpi"><b>${cycles.personalDay}</b><span>Ngày cá nhân</span></div>
       </div>
     </div>
+
+    ${cBase ? `
+    <div class="card">
+      <div class="meta">
+        <strong>Lời khuyên theo Nghề nghiệp: ${profile.career}</strong>
+        <span class="sub" style="margin:0">Nhóm ${cBase.label} × Năm ${cycles.personalYear}</span>
+      </div>
+      <div class="section">
+        <div class="ref">Trọng tâm nghề</div><p>${cBase.focus}</p>
+        <div class="ref" style="margin-top:10px">Bẫy dễ vướng</div><p>${cBase.trap}</p>
+        <div class="ref" style="margin-top:10px">Áp dụng cho chu kỳ hiện tại</div><p>${cTilt}</p>
+      </div>
+    </div>` : ""}
 
     ${wf ? `
     <div class="card">
@@ -418,17 +500,18 @@ function render(profile) {
 const STORAGE_KEY = "pythagoras_profiles_v1";
 const loadProfiles = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 function saveProfile(p) {
-  const list = [p, ...loadProfiles().filter((x) => !(x.dob === p.dob && x.name === p.name))].slice(0, 12);
+  const list = [p, ...loadProfiles().filter((x) => !(x.dob === p.dob && x.name === p.name && x.career === p.career))].slice(0, 12);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
   renderHistory();
 }
 function renderHistory() {
   const list = loadProfiles();
-  $("#history").innerHTML = list.map((p, i) => `<button class="chip" data-i="${i}" type="button">${p.name || p.dob} (${p.dob})</button>`).join("");
+  $("#history").innerHTML = list.map((p, i) => `<button class="chip" data-i="${i}" type="button">${p.name || p.dob}${p.career ? ` · ${p.career}` : ""}</button>`).join("");
   document.querySelectorAll(".chip").forEach((el) => {
     el.onclick = () => {
       const p = list[Number(el.dataset.i)];
       $("#name").value = p.name || "";
+      $("#career").value = p.career || "";
       $("#dob").value = p.dob;
       run(false);
     };
@@ -438,6 +521,7 @@ function renderHistory() {
 function run(persist = true) {
   const profile = {
     name: $("#name").value.trim(),
+    career: $("#career").value.trim(),
     dob: $("#dob").value,
     refDate: $("#refDate").value || new Date().toISOString().slice(0, 10)
   };
