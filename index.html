@@ -61,7 +61,7 @@
 <body>
   <div class="wrap">
     <h1>Pythagoras — Mốc Năm Cá Nhân</h1>
-    <p class="sub">Khung tham chiếu TS. David A. Phillips · Bảng mốc 10/13 tháng cho Năm cá nhân</p>
+    <p class="sub">Khung tham chiếu TS. David A. Phillips · Giữ 11/2 · Bảng mốc 10/13 tháng theo ngày xem</p>
 
     <div class="card">
       <div class="row">
@@ -93,7 +93,6 @@ const sumDigits = (str) => [...String(str)].filter((c) => /\d/.test(c)).reduce((
 const reduce1 = (n) => { while (n > 9) n = sumDigits(n); return n; };
 const reducePin = (n) => { while (n > 9 && ![10, 11].includes(n)) n = sumDigits(n); return n === 10 ? 1 : n; };
 
-// Bảng mốc năm cá nhân theo ảnh tham chiếu
 const PY_SCHEDULE = {
   1: { start: "1/10", startOffset: -1, end: "31/10", endOffset: 0, label: "1/10 (của PY9)", endLabel: "31/10 (của PY1)", months: 13 },
   2: { start: "1/11", startOffset: 0,  end: "31/8",  endOffset: 0, label: "1/11 (của PY1)", endLabel: "31/8 (của PY2)",  months: 10 },
@@ -106,15 +105,41 @@ const PY_SCHEDULE = {
   9: { start: "1/9",  startOffset: -1, end: "30/9",  endOffset: 0, label: "1/9 (của PY8)",  endLabel: "30/9 (của PY9)",  months: 13 }
 };
 
+function toDateObj(dStr, year) {
+  const [dd, mm] = dStr.split("/").map(Number);
+  return new Date(year, mm - 1, dd);
+}
+
 function getPyWindow(py, refY) {
   const s = PY_SCHEDULE[py];
-  const startYear = refY + s.startOffset;
-  const endYear = refY + s.endOffset;
   return {
     ...s,
-    startDate: `${s.start}/${startYear}`,
-    endDate: `${s.end}/${endYear}`
+    startDate: `${s.start}/${refY + s.startOffset}`,
+    endDate: `${s.end}/${refY + s.endOffset}`
   };
+}
+
+function getActivePy(y, m, d, refY, refM, refD) {
+  const uDay = reduce1(d), uMonth = reduce1(m);
+  const target = new Date(refY, refM - 1, refD);
+
+  for (let candY = refY - 1; candY <= refY + 1; candY++) {
+    const py = reduce1(uDay + uMonth + reduce1(candY));
+    const s = PY_SCHEDULE[py];
+    const start = toDateObj(s.start, candY + s.startOffset);
+    const end = toDateObj(s.end, candY + s.endOffset);
+    if (target >= start && target <= end) {
+      return {
+        py,
+        cycleYear: candY,
+        ...s,
+        startDate: `${s.start}/${candY + s.startOffset}`,
+        endDate: `${s.end}/${candY + s.endOffset}`
+      };
+    }
+  }
+  const py = reduce1(uDay + uMonth + reduce1(refY));
+  return { py, cycleYear: refY, ...getPyWindow(py, refY) };
 }
 
 function calcRulingNumber(y, m, d) {
@@ -161,17 +186,18 @@ function calcBirthChart(y, m, d) {
   };
 }
 
-function calcCycles(y, m, d, refY) {
+function calcCycles(y, m, d, refY, refM, refD) {
   const uDay = reduce1(d), uMonth = reduce1(m);
-  const personalYear = reduce1(uDay + uMonth + reduce1(refY));
+  const active = getActivePy(y, m, d, refY, refM, refD);
+  const personalYear = active.py;
   const personalMonth = reduce1(personalYear + uMonth);
   const personalDay = reduce1(personalMonth + uDay);
   const years = Array.from({ length: 9 }, (_, i) => {
-    const yr = refY - 4 + i;
+    const yr = active.cycleYear - 4 + i;
     const val = reduce1(uDay + uMonth + reduce1(yr));
-    return { yr, val, now: yr === refY, win: getPyWindow(val, yr) };
+    return { yr, val, now: yr === active.cycleYear, win: getPyWindow(val, yr) };
   });
-  return { personalYear, personalMonth, personalDay, years };
+  return { personalYear, personalMonth, personalDay, active, years };
 }
 
 const KB = {
@@ -241,8 +267,8 @@ function render(profile) {
   const ruling = calcRulingNumber(y, m, d);
   const pinnacles = calcPinnacles(y, m, d, ruling.base, ry);
   const chart = calcBirthChart(y, m, d);
-  const cycles = calcCycles(y, m, d, ry);
-  const curWin = getPyWindow(cycles.personalYear, ry);
+  const cycles = calcCycles(y, m, d, ry, rm, rd);
+  const curWin = cycles.active;
 
   const sections = [];
   const r = KB.ruling[ruling.value];
