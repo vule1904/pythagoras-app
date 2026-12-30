@@ -3,104 +3,124 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#12141a" />
-  <title>Pythagoras — Bản Đọc Sâu & Nghề Nghiệp</title>
+  <meta name="theme-color" content="#0f1116" />
+  <title>Pythagoras v2 — Bản đồ & Chẩn đoán</title>
   <style>
     :root{
-      --bg:#12141a; --surface:#181c24; --tile:#1e2430;
-      --border:rgba(255,255,255,.08); --text:#eceff4; --muted:#9aa3b2;
+      --bg:#0f1116; --surface:#161922; --tile:#1d222e; --tile2:#232938;
+      --border:rgba(255,255,255,.08); --text:#eef1f6; --muted:#97a1b3;
       --accent:#d8b98a; --ok:#6fb3b8; --warn:#d48c70;
     }
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,sans-serif}
-    .wrap{max-width:880px;margin:0 auto;padding:24px 16px 72px}
-    h1{font-size:21px;margin:0 0 4px;font-weight:600}
-    .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,sans-serif}
+    .wrap{max-width:960px;margin:0 auto;padding:22px 16px 80px}
+    .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    h1{font-size:22px;margin:0;font-weight:650;letter-spacing:-.01em}
+    .sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px}
     .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-    label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+    label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);flex:1 1 150px}
     input,button{border-radius:10px;border:1px solid var(--border);font:inherit}
-    input{background:var(--tile);color:var(--text);padding:10px 12px;min-width:150px}
-    button{background:var(--accent);color:#12141a;font-weight:600;padding:10px 16px;cursor:pointer}
+    input{background:var(--tile);color:var(--text);padding:10px 12px;width:100%}
+    button{background:var(--accent);color:#0f1116;font-weight:600;padding:10px 16px;cursor:pointer;white-space:nowrap}
     button.ghost{background:var(--tile);color:var(--text);font-weight:500}
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+    button.active{background:var(--accent);color:#0f1116}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .tab{background:var(--tile);color:var(--muted);border:1px solid var(--border);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
+    .tab.active{background:var(--accent);color:#0f1116;border-color:transparent}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
     .kpi{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:12px}
     .kpi b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
     .kpi span{font-size:12px;color:var(--muted)}
-    .kpi small{display:block;font-size:11px;color:#dce2ec;margin-top:4px}
-    .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+    .kpi small{display:block;font-size:11px;color:#d6dde8;margin-top:4px}
+    .diag{background:linear-gradient(145deg,var(--tile2),var(--tile));border:1px solid rgba(216,185,138,.25);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .diag .tag-top{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+    .diag .headline{font-size:16px;font-weight:650;line-height:1.4}
+    .diag .pair{font-size:13px;color:#d6dde8}
+    .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
     .box{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:14px}
     .box h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
     .box.do h3{color:var(--ok)}
     .box.dont h3{color:var(--warn)}
     .box ul{margin:0;padding-left:18px;color:#dce2ec}
-    .box li{margin:8px 0}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px}
-    .cell{background:var(--tile);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-variant-numeric:tabular-nums}
-    .cell .n{font-size:18px;font-weight:700}
-    .cell .c{font-size:11px;color:var(--accent);min-height:16px}
+    .box li{margin:6px 0}
+    .svg-wrap{background:var(--tile);border:1px solid var(--border);border-radius:14px;padding:12px;overflow:hidden}
+    svg{width:100%;height:auto;display:block}
     .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
     .tag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:var(--tile)}
     .tag.ok{border-color:rgba(111,179,184,.45);color:var(--ok)}
     .tag.miss{color:var(--muted)}
-    .pinnacles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
-    .pin{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:14px;font-variant-numeric:tabular-nums}
+    .tag.debt{border-color:rgba(212,140,112,.45);color:var(--warn)}
+    .pinnacles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+    .pin{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:12px}
     .pin.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-    .pin b{font-size:20px;color:var(--accent)}
-    .pin .age{font-size:12px;color:var(--muted);margin-top:2px}
-    .pin .desc{font-size:13px;margin-top:8px;line-height:1.6;color:#dce2ec}
-    .cycle{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:10px}
-    .yr{background:var(--tile);border:1px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
-    .yr.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-    .yr small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
-    .section{border-left:2px solid var(--accent);padding:4px 0 4px 16px;margin:16px 0}
-    .section .ref{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-weight:600;margin-bottom:4px}
-    .section p{margin:6px 0;color:#dce2ec}
-    .lead{background:var(--tile);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:12px;color:#eceff4}
+    .pin b{font-size:19px;color:var(--accent)}
+    .pin .age{font-size:12px;color:var(--muted)}
+    .pin .desc{font-size:13px;color:#dce2ec;margin-top:6px}
+    .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+    .m-tile{background:var(--tile);border:1px solid var(--border);border-radius:10px;padding:10px;font-variant-numeric:tabular-nums}
+    .m-tile.now{border-color:var(--accent)}
+    .m-tile .m{font-size:12px;color:var(--muted)}
+    .m-tile b{font-size:18px;color:var(--accent)}
+    .m-tile .n{font-size:11px;color:#d6dde8;margin-top:2px}
+    .section{border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0}
+    .section .ref{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:4px}
+    .section p{margin:4px 0;color:#dce2ec}
     .hist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .chip{background:var(--tile);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer}
-    .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .hide{display:none}
+    .score{font-size:28px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
     table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums}
     th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
-    th{color:var(--muted);font-weight:600}
+    th{color:var(--muted)}
     tr.now td{color:var(--accent);font-weight:600}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Pythagoras — Bản Đọc Sâu & Nghề Nghiệp</h1>
-    <p class="sub">Đối chiếu Năm cá nhân theo ngày coi quẻ · Giữ 11/2 · Mốc 10/13 tháng · Lời khuyên theo nghề</p>
+    <div class="top">
+      <div>
+        <h1>Pythagoras v2</h1>
+        <p class="sub">Offline-first · Giữ 11/2, 22/4, 10 · Mốc Năm cá nhân 10/13 tháng theo ngày coi quẻ</p>
+      </div>
+      <div class="row" style="gap:8px">
+        <button id="cardBtn" class="ghost" type="button">Tải thẻ PNG</button>
+        <button id="copyBtn" class="ghost" type="button">Copy tóm tắt</button>
+      </div>
+    </div>
 
     <div class="card">
       <div class="row">
-        <label>Tên / Hồ sơ
-          <input id="name" type="text" placeholder="VD: Khách A" />
-        </label>
+        <label>Tên / Hồ sơ<input id="name" type="text" placeholder="VD: Khánh Vũ" /></label>
         <label>Nghề nghiệp
-          <input id="career" type="text" list="careerList" placeholder="VD: Kinh doanh, Nông nghiệp..." />
+          <input id="career" type="text" list="careerList" placeholder="VD: Nông nghiệp, Kinh doanh..." />
           <datalist id="careerList">
-            <option value="Kinh doanh / Phân phối"></option>
             <option value="Nông nghiệp / Vật tư"></option>
+            <option value="Kinh doanh / Phân phối"></option>
             <option value="Đầu tư / Tài chính"></option>
             <option value="Quản lý / Điều hành"></option>
             <option value="Kỹ thuật / Vận hành"></option>
             <option value="Sáng tạo / Nội dung"></option>
-            <option value="Làm công / Chuyên môn"></option>
           </datalist>
         </label>
-        <label>Ngày sinh
-          <input id="dob" type="date" value="1995-04-19" />
-        </label>
-        <label>Ngày coi quẻ
-          <input id="refDate" type="date" />
-        </label>
-        <button id="calcBtn" type="button">Tính</button>
-        <button id="copyBtn" class="ghost" type="button">Copy tóm tắt</button>
+        <label>Ngày sinh<input id="dob" type="date" value="1995-04-19" /></label>
+        <label>Ngày coi quẻ<input id="refDate" type="date" /></label>
+        <button id="calcBtn" type="button">Chẩn đoán</button>
       </div>
       <div class="hist" id="history"></div>
     </div>
 
-    <div id="out"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="overview" type="button">Tổng quan & Thực thi</button>
+      <button class="tab" data-tab="map" type="button">Bản đồ 3×3 & 4 Đỉnh cao</button>
+      <button class="tab" data-tab="plan" type="button">12 Tháng & So khớp</button>
+    </div>
+
+    <div id="tab-overview"></div>
+    <div id="tab-map" class="hide"></div>
+    <div id="tab-plan" class="hide"></div>
   </div>
 
 <script>
@@ -139,16 +159,8 @@ function getActivePy(y, m, d, refY, refM, refD) {
   for (const candY of [refY, refY - 1, refY + 1]) {
     const py = reduce1(uDay + uMonth + reduce1(candY));
     const s = PY_SCHEDULE[py];
-    const start = toDateObj(s.start, candY + s.startOffset);
-    const end = toDateObj(s.end, candY + s.endOffset);
-    if (target >= start && target <= end) {
-      return {
-        py, cycleYear: candY,
-        matched: candY === refY ? "Khớp năm coi quẻ" : `Giao thời (${candY})`,
-        ...s,
-        startDate: `${s.start}/${candY + s.startOffset}`,
-        endDate: `${s.end}/${candY + s.endOffset}`
-      };
+    if (target >= toDateObj(s.start, candY + s.startOffset) && target <= toDateObj(s.end, candY + s.endOffset)) {
+      return { py, cycleYear: candY, matched: candY === refY ? "Khớp năm coi quẻ" : `Giao thời (${candY})`, ...s, startDate: `${s.start}/${candY + s.startOffset}`, endDate: `${s.end}/${candY + s.endOffset}` };
     }
   }
   const py = reduce1(uDay + uMonth + reduce1(refY));
@@ -156,9 +168,7 @@ function getActivePy(y, m, d, refY, refM, refD) {
 }
 function calcRulingNumber(y, m, d) {
   const total = sumDigits(`${d}${m}${y}`);
-  if ([10, 11, 22].includes(total)) {
-    return { value: total, base: total === 11 ? 2 : total === 22 ? 4 : 10, display: total === 11 ? "11/2" : total === 22 ? "22/4" : "10" };
-  }
+  if ([10, 11, 22].includes(total)) return { value: total, base: total === 11 ? 2 : total === 22 ? 4 : 10, display: total === 11 ? "11/2" : total === 22 ? "22/4" : "10" };
   let cur = total;
   while (cur > 9 && ![11, 22].includes(cur)) cur = sumDigits(cur);
   return { value: cur, base: cur === 11 ? 2 : cur === 22 ? 4 : cur, display: cur === 11 ? "11/2" : cur === 22 ? "22/4" : String(cur) };
@@ -168,17 +178,19 @@ function calcPinnacles(y, m, d, rulingBase, refY) {
   const age1 = 36 - (rulingBase === 10 ? 1 : rulingBase);
   const age2 = age1 + 9, age3 = age2 + 9;
   const curAge = refY - y;
+  const p1 = reducePin(rm + rd), p2 = reducePin(rd + ry);
   return [
-    { idx: 1, val: reducePin(rm + rd), range: `0 – ${age1} tuổi`, now: curAge <= age1 },
-    { idx: 2, val: reducePin(rd + ry), range: `${age1 + 1} – ${age2} tuổi`, now: curAge > age1 && curAge <= age2 },
-    { idx: 3, val: reducePin(reducePin(rm + rd) + reducePin(rd + ry)), range: `${age2 + 1} – ${age3} tuổi`, now: curAge > age2 && curAge <= age3 },
-    { idx: 4, val: reducePin(rm + ry), range: `Từ ${age3 + 1} tuổi trở đi`, now: curAge > age3 }
+    { idx: 1, val: p1, range: `0 – ${age1}t`, now: curAge <= age1 },
+    { idx: 2, val: p2, range: `${age1 + 1} – ${age2}t`, now: curAge > age1 && curAge <= age2 },
+    { idx: 3, val: reducePin(p1 + p2), range: `${age2 + 1} – ${age3}t`, now: curAge > age2 && curAge <= age3 },
+    { idx: 4, val: reducePin(rm + ry), range: `${age3 + 1}t+`, now: curAge > age3 }
   ];
 }
 function calcBirthChart(y, m, d) {
   const digits = [...`${d}${m}${y}`].map(Number).filter((n) => n >= 1 && n <= 9);
   const counts = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [i + 1, 0]));
   digits.forEach((n) => (counts[n] += 1));
+  const missingNums = Object.entries(counts).filter(([, c]) => c === 0).map(([n]) => Number(n));
   const ARROWS = [
     { id: "1-5-9", name: "Quyết tâm", cells: [1, 5, 9] },
     { id: "3-5-7", name: "Tâm linh", cells: [3, 5, 7] },
@@ -190,7 +202,7 @@ function calcBirthChart(y, m, d) {
     { id: "2-4-6", name: "Nhạy bén", cells: [2, 4, 6] }
   ];
   return {
-    counts,
+    counts, missingNums,
     present: ARROWS.filter((a) => a.cells.every((n) => counts[n] > 0)),
     missing: ARROWS.filter((a) => a.cells.every((n) => counts[n] === 0))
   };
@@ -198,155 +210,102 @@ function calcBirthChart(y, m, d) {
 function calcCycles(y, m, d, refY, refM, refD) {
   const uDay = reduce1(d), uMonth = reduce1(m);
   const active = getActivePy(y, m, d, refY, refM, refD);
-  const calendarPy = reduce1(uDay + uMonth + reduce1(refY));
   const personalYear = active.py;
   const personalMonth = reduce1(personalYear + uMonth);
   const personalDay = reduce1(personalMonth + uDay);
-  const years = Array.from({ length: 9 }, (_, i) => {
-    const yr = refY - 4 + i;
-    const val = reduce1(uDay + uMonth + reduce1(yr));
-    return { yr, val, now: yr === refY, win: getPyWindow(val, yr) };
+  const next12 = Array.from({ length: 12 }, (_, i) => {
+    const dt = new Date(refY, refM - 1 + i, 1);
+    const yr = dt.getFullYear(), mo = dt.getMonth() + 1;
+    const py = getActivePy(y, m, d, yr, mo, 15).py;
+    const pm = reduce1(py + reduce1(mo));
+    return { label: `${String(mo).padStart(2, "0")}/${yr}`, py, pm, now: i === 0 };
   });
-  return { personalYear, calendarPy, personalMonth, personalDay, active, years };
+  return { personalYear, personalMonth, personalDay, active, next12 };
 }
-
-function classifyCareer(raw) {
-  const s = (raw || "").toLowerCase();
-  if (!s.trim()) return null;
-  if (/nông|cây|phân|trồng|ruộng|vật tư|thủy sản|chăn nuôi/.test(s)) return "agri";
-  if (/đầu tư|tài chính|chứng|crypto|bds|bất động sản|ngân hàng|kế toán|vốn/.test(s)) return "finance";
-  if (/kinh doanh|bán|sales|thương mại|phân phối|đại lý|shop|cửa hàng/.test(s)) return "sales";
-  if (/quản lý|điều hành|giám đốc|ceo|founder|chủ|lãnh đạo|nhân sự/.test(s)) return "mgmt";
-  if (/kỹ thuật|it|dev|lập trình|kỹ sư|cơ khí|vận hành|qc|sản xuất/.test(s)) return "tech";
-  if (/sáng tạo|nội dung|content|marketing|thiết kế|design|truyền thông|media/.test(s)) return "creative";
-  return "general";
-}
-
-const CAREER_BASE = {
-  agri: {
-    label: "Nông nghiệp & Vật tư",
-    focus: "Độ trễ mùa vụ, công nợ theo vụ và độ tin cậy của điểm bán quyết định sống còn.",
-    trap: "Bán chịu tràn lan hoặc ôm tồn kho quá lớn khi thời tiết/giá đầu vào đảo chiều."
-  },
-  finance: {
-    label: "Đầu tư & Tài chính",
-    focus: "Quản trị vị thế, thanh khoản và kỷ luật cắt lỗ quan trọng hơn dự đoán đúng 1 nhịp.",
-    trap: "Dùng đòn bẩy theo cảm xúc hoặc mở rộng quy mô khi biên an toàn đã mỏng."
-  },
-  sales: {
-    label: "Kinh doanh & Phân phối",
-    focus: "Vòng quay hàng, biên lợi nhuận ròng sau chiết khấu và khả năng giữ chân kênh phân phối.",
-    trap: "Chạy doanh số bề nổi bằng giá rẻ làm thủng dòng tiền thực thu."
-  },
-  mgmt: {
-    label: "Quản lý & Điều hành",
-    focus: "Phân quyền rõ ràng, hệ thống đo lường và giữ nhịp đội ngũ khi áp lực tăng.",
-    trap: "Ôm hết quyết định nhỏ tới mức nghẽn cổ chai hoặc mất đệm tiền mặt."
-  },
-  tech: {
-    label: "Kỹ thuật & Vận hành",
-    focus: "Chuẩn hóa quy trình, giảm lỗi lặp lại và chuyển hóa năng lực chuyên môn thành tài sản dùng lại được.",
-    trap: "Tối ưu quá mức ở phần kỹ thuật nhưng bỏ qua bài toán chi phí và đầu ra thương mại."
-  },
-  creative: {
-    label: "Sáng tạo & Nội dung",
-    focus: "Độ đều đặn xuất bản, khả năng đóng gói góc nhìn riêng và quy đổi sự chú ý thành doanh thu thật.",
-    trap: "Chạy theo trend ngắn hạn gây kiệt sức mà không tích lũy tệp khách hàng cốt lõi."
-  },
-  general: {
-    label: "Chuyên môn & Nghề nghiệp chung",
-    focus: "Tích lũy năng lực có thể định giá thị trường và giữ nhịp thu nhập ổn định.",
-    trap: "Làm việc theo quán tính mà không rà soát lại đòn bẩy thu nhập hằng năm."
-  }
-};
-
-const CAREER_PY_TILT = {
-  1: "Năm 1: Ưu tiên mở thử nghiệm nhỏ có trần chi phí, đừng dồn toàn lực ngay tháng đầu.",
-  2: "Năm 2: Tập trung đàm phán lại điều khoản, giữ khách cũ và siết hợp đồng/công nợ.",
-  3: "Năm 3: Đẩy truyền thông, giới thiệu và đóng gói lại cách trình bày giá trị.",
-  4: "Năm 4: Siết sổ sách, tồn kho, quy trình và pháp lý; hạn chế mở rộng nóng.",
-  5: "Năm 5: Linh hoạt đổi kênh/cách tiếp cận, giữ tỷ trọng tiền mặt để xoay xở.",
-  6: "Năm 6: Nâng chuẩn chất lượng, hậu mãi và uy tín thương hiệu; tránh bán phá giá.",
-  7: "Năm 7: Kiểm toán lại từng mảng lời/lỗ, cắt phần rò rỉ, giảm nợ và nạp lại chuyên môn.",
-  8: "Năm 8: Tối ưu quy mô, thương lượng lớn và phân quyền rõ ràng nhưng luôn giữ đệm vốn.",
-  9: "Năm 9: Thu hồi công nợ, giải phóng tồn đọng, chốt sổ trước khi mở chu kỳ mới."
-};
 
 const WORK_FINANCE = {
-  2:  { role: "Điều phối, đối tác, hậu cần, giữ nhịp đội ngũ.", money: "Hợp dòng tiền đều từ hợp đồng dài hạn; tránh góp vốn mơ hồ.", guard: "Chốt điều khoản & quyền quyết định bằng văn bản trước khi xuống tiền." },
-  3:  { role: "Định vị thương hiệu, truyền thông, mở rộng thị trường.", money: "Dễ tạo doanh thu nhanh theo chiến dịch nhưng hao phí nếu thiếu kiểm soát.", guard: "Khóa ngân sách marketing theo % doanh thu thực thu." },
-  4:  { role: "Vận hành chuẩn, tối ưu chi phí, xây hệ thống.", money: "Tích lũy bền nhờ kỷ luật; dễ lỡ nhịp nếu quá sợ rủi ro.", guard: "Dành quỹ thử nghiệm nhỏ có giới hạn để không bị tụt công nghệ/thị trường." },
-  5:  { role: "Phát triển kênh mới, xử lý biến động, mở rộng tệp.", money: "Biên độ lên xuống rộng; hợp xoay vòng ngắn hạn hơn chôn vốn dài.", guard: "Không dồn toàn bộ thanh khoản vào 1 kèo biến động cao." },
-  6:  { role: "Chăm sóc khách hàng, chất lượng sản phẩm, giữ uy tín.", money: "Dòng tiền từ khách cũ & giới thiệu; dễ âm lợi nhuận vì ưu đãi quá tay.", guard: "Kiểm soát chiết khấu, công nợ và chi phí hậu mãi." },
-  7:  { role: "Nghiên cứu, kiểm toán nội bộ, tái cấu trúc mô hình.", money: "Nên ưu tiên bảo toàn vốn & giảm đòn bẩy hơn săn lợi nhuận nóng.", guard: "Tránh tin lời rủ rê đầu tư thiếu số liệu kiểm chứng." },
-  8:  { role: "Điều hành trực tiếp, thương lượng lớn, quản trị vốn.", money: "Nhạy với quy mô & đòn bẩy tài chính; dễ trả giá nếu mất thanh khoản.", guard: "Luôn giữ đệm tiền mặt dự phòng và rà soát công nợ định kỳ." },
-  9:  { role: "Tái cơ cấu danh mục, chốt dự án, mở rộng tầm nhìn.", money: "Hợp thu hồi vốn, thanh lý mảng kém hiệu quả, giảm nợ.", guard: "Tránh mở chuỗi chi nhánh/dòng sản phẩm mới khi chưa dọn xong mảng cũ." },
-  10: { role: "Tiên phong mở hướng, dẫn dắt mũi nhọn.", money: "Có sức bật khi tập trung đúng 1 sản phẩm/thị trường chủ lực.", guard: "Cắt bớt dự án phụ gây phân tán dòng tiền." },
-  11: { role: "Định hướng chiến lược, đọc tín hiệu thị trường sớm.", money: "Dễ biến động tâm lý khi thị trường rung lắc; cần tách cảm xúc khỏi lệnh tiền.", guard: "Dùng quy tắc chốt lời/cắt lỗ cứng và có người kiểm soát số liệu." },
-  22: { role: "Kiến trúc hệ thống lớn, liên kết chuỗi cung ứng.", money: "Tiềm năng quy mô cao nhưng áp lực vốn & nhân sự rất lớn.", guard: "Chia giai đoạn giải ngân theo cột mốc nghiệm thu thực tế." }
+  2:  { headline: "Điều phối & giữ nhịp dòng tiền", role: "Kết nối đối tác, hậu cần, chốt điều khoản.", money: "Hợp dòng tiền hợp đồng đều; tránh góp vốn mơ hồ.", guard: "Văn bản hóa quyền quyết định & điểm rút lui." },
+  3:  { headline: "Đòn bẩy truyền thông & mở rộng kênh", role: "Định vị, bán hàng, kể chuyện sản phẩm.", money: "Tạo doanh thu theo chiến dịch nhưng dễ hao phí.", guard: "Khóa trần ngân sách theo % thực thu." },
+  4:  { headline: "Xây hệ thống & biên an toàn cao", role: "Vận hành chuẩn, kiểm soát chi phí, quy trình.", money: "Tích lũy bền; dễ chậm nhịp nếu ngại thử nghiệm.", guard: "Tách quỹ thử nghiệm nhỏ có giới hạn." },
+  5:  { headline: "Xoay vòng linh hoạt theo biến động", role: "Mở kênh mới, xử lý tình huống, mở tệp.", money: "Biên độ rộng; hợp vòng quay ngắn hơn chôn vốn.", guard: "Giữ đệm thanh khoản tách biệt." },
+  6:  { headline: "Uy tín, hậu mãi & giữ chân khách cũ", role: "Chăm khách, chất lượng đầu ra, quản trị đội.", money: "Dòng tiền từ giới thiệu; dễ mỏng lãi vì ưu đãi.", guard: "Kiểm soát chiết khấu & công nợ." },
+  7:  { headline: "Kiểm toán nội bộ & bảo toàn vốn", role: "Nghiên cứu, tái cấu trúc, lọc điểm rò rỉ.", money: "Ưu tiên bảo toàn vốn & giảm đòn bẩy.", guard: "Không vào tiền theo tin đồn/FOMO." },
+  8:  { headline: "Quy mô, đòn bẩy & quản trị vốn", role: "Điều hành, thương lượng lớn, phân quyền.", money: "Nhạy với quy mô; dễ trả giá nếu đứt thanh khoản.", guard: "Bắt buộc giữ dự phòng tiền mặt." },
+  9:  { headline: "Thu gọn, chốt sổ & tái cơ cấu", role: "Bao quát hệ thống, thanh lý mảng kém hiệu quả.", money: "Hợp thu hồi vốn & giảm nợ.", guard: "Chưa dọn mảng cũ thì chưa mở chuỗi mới." },
+  10: { headline: "Tập trung 1 mũi nhọn để bật lực", role: "Tiên phong mở hướng, tự quyết cao.", money: "Lực bật mạnh khi không rải sức.", guard: "Cắt bớt dự án phụ gây loãng tiền." },
+  11: { headline: "Đọc tín hiệu sớm & neo kỷ luật cứng", role: "Chiến lược, nhạy thị trường & tâm lý.", money: "Dễ dao động cảm xúc khi rung lắc.", guard: "Chốt lời/cắt lỗ cứng + kiểm tra chéo số liệu." },
+  22: { headline: "Kiến trúc hệ thống lớn theo mốc", role: "Liên kết chuỗi cung ứng & đội ngũ tầng.", money: "Tiềm năng lớn nhưng áp lực vốn cao.", guard: "Giải ngân theo cột mốc nghiệm thu." }
 };
 
 const PY_DO_DONT = {
-  1: { summary: "Mở đầu chu kỳ 9 năm mới.", do: ["Khởi động 1–2 hướng mới có giới hạn", "Chốt KPI chu kỳ"], dont: ["Ôm dàn trải", "Vay nợ lớn"] },
-  2: { summary: "Củng cố nội lực & liên minh.", do: ["Chăm khách/đối tác cốt lõi", "Đàm phán điều khoản"], dont: ["Ép tiến độ cực đoan", "Dễ dãi công nợ"] },
-  3: { summary: "Mở rộng truyền thông & kết nối.", do: ["Đẩy thông điệp bán hàng", "Học kỹ năng thương mại"], dont: ["Tung nhiều sản phẩm loãng lực", "Bỏ bê chốt sổ"] },
-  4: { summary: "Kiểm tra sức bền & chuẩn hóa.", do: ["Siết quy trình, chi phí, kho", "Rà soát pháp lý/thuế"], dont: ["Mở rộng nóng", "Đòn bẩy cao"] },
-  5: { summary: "Dịch chuyển & thích ứng.", do: ["Tái cơ cấu kênh bán", "Giữ thanh khoản linh hoạt"], dont: ["Chôn vốn dài hạn", "Đổi chiến lược liên tục"] },
-  6: { summary: "Trách nhiệm & chất lượng thật.", do: ["Nâng chuẩn hậu mãi", "Tách tài khoản cá nhân/công ty"], dont: ["Bán phá giá", "Nhận việc quá sức"] },
-  7: { summary: "Thu gọn, đánh giá & kiểm chứng.", do: ["Kiểm toán chi phí ẩn, tồn kho", "Giảm nợ vay, tái tạo năng lượng"], dont: ["Đầu tư theo FOMO", "Mở rộng ồ ạt"] },
-  8: { summary: "Tăng tốc quản trị & quy mô.", do: ["Đàm phán thương vụ lớn", "Phân quyền rõ ràng"], dont: ["Quên đệm tiền mặt", "Tất tay 1 kèo"] },
-  9: { summary: "Hoàn tất & dọn tồn đọng.", do: ["Thu hồi công nợ, xử lý tồn", "Quyết toán gọn"], dont: ["Ký cam kết dài hạn nặng gánh", "Nuôi mảng lỗ kéo dài"] }
+  1: { summary: "Mở đầu chu kỳ 9 năm: gieo hạt có giới hạn, chốt định vị.", do: ["Thử 1–2 hướng mới có trần vốn", "Đặt KPI chu kỳ", "Chọn đối tác lõi"], dont: ["Ôm dàn trải", "Vay nợ lớn sớm", "Đòi thắng lớn ngay"] },
+  2: { summary: "Củng cố liên minh & điều khoản.", do: ["Chăm khách/đại lý cũ", "Siết lịch thanh toán", "Chuẩn hóa phối hợp"], dont: ["Ép tiến độ cực đoan", "Dễ dãi công nợ", "Góp vốn mơ hồ"] },
+  3: { summary: "Mở rộng truyền thông & thị trường.", do: ["Đẩy thông điệp bán hàng", "Đóng gói sản phẩm", "Học kỹ năng thương mại"], dont: ["Tung ồ ạt nhiều mã", "Chi vượt thực thu", "Bỏ bê chốt sổ"] },
+  4: { summary: "Siết nền, kiểm tra chi phí & pháp lý.", do: ["Kiểm soát kho/chi phí ẩn", "Rà soát thuế & hợp đồng", "Tích lũy dự phòng"], dont: ["Mở rộng nóng", "Đòn bẩy cao", "Bỏ qua sức khỏe"] },
+  5: { summary: "Dịch chuyển & thích ứng nhanh.", do: ["Đổi kênh phân phối", "Giữ vòng quay ngắn", "Thử ngách có điểm dừng"], dont: ["Chôn vốn dài hạn", "Đổi chiến lược liên tục", "Thiếu kiểm chứng đối tác"] },
+  6: { summary: "Trách nhiệm, chất lượng & giữ uy tín.", do: ["Nâng chuẩn hậu mãi", "Tách tiền cá nhân/công ty", "Giữ đội ngũ lõi"], dont: ["Bán phá giá", "Gánh hộ rủi ro", "Nhận việc quá sức"] },
+  7: { summary: "Thu gọn, kiểm toán & nạp nội lực.", do: ["Soi lại mảng lời/lỗ thật", "Giảm nợ vay, cắt rò rỉ", "Tái tạo năng lượng & học"], dont: ["Đầu tư theo FOMO", "Mở rộng ồ ạt", "Khép kín bỏ cảnh báo"] },
+  8: { summary: "Tăng tốc quản trị & quy mô.", do: ["Đàm phán thương vụ lớn", "Phân quyền & đo lường", "Chốt cơ chế thưởng"], dont: ["Quên đệm tiền mặt", "Siết cực đoan", "Tất tay 1 kèo"] },
+  9: { summary: "Hoàn tất & dọn mặt bằng.", do: ["Thu hồi công nợ, xử lý tồn", "Tri ân đối tác lâu năm", "Quyết toán gọn"], dont: ["Ký cam kết nặng dài hạn", "Nuôi mảng lỗ kéo dài", "Trì hoãn chốt sổ"] }
 };
 
-const KB = {
-  ruling: {
-    2: "Kết nối, lắng nghe, phối hợp và giữ nhịp cân bằng.",
-    3: "Tư duy nhanh, diễn đạt, liên kết ý tưởng.",
-    4: "Kỷ luật, cấu trúc, độ bền và quy trình.",
-    5: "Trải nghiệm, thích ứng, tự do trước biến động.",
-    6: "Trách nhiệm, chăm sóc, thẩm mỹ và tập thể.",
-    7: "Quan sát, kiểm chứng, chiều sâu chuyên môn.",
-    8: "Tổ chức, nguồn lực, tự chủ và chịu áp lực.",
-    9: "Bức tranh tổng thể, trách nhiệm và khép chu kỳ.",
-    10: "Độc lập khuếch đại: tiềm năng bứt phá phụ thuộc chọn mũi nhọn.",
-    11: "Nhạy cảm cao, trực giác mạnh, hướng giá trị sâu.",
-    22: "Dựng khung lớn trên nền thực tế."
-  },
-  pinnacle: {
-    1: "Tự lập, mở hướng, dám đứng ra quyết định.",
-    2: "Phối hợp, lắng nghe, xây liên minh.",
-    3: "Giao tiếp, học hỏi, mở rộng mạng lưới.",
-    4: "Xây nền, chuẩn hóa quy trình, tích lũy.",
-    5: "Dịch chuyển, thử nghiệm, thích ứng.",
-    6: "Trách nhiệm, gia đình, chất lượng sản phẩm.",
-    7: "Chiều sâu, kiểm chứng, chắt lọc kinh nghiệm.",
-    8: "Quản trị nguồn lực, tự chủ, quy mô.",
-    9: "Hoàn tất, buông bớt cái cũ, phục vụ.",
-    10: "Bứt phá cá nhân có chọn lọc.",
-    11: "Trưởng thành nội tâm, giữ trục trước áp lực."
-  },
-  arrows: {
-    "1-5-9": "Quyết tâm: bám mục tiêu dai dẳng; tránh cố chấp khi số liệu sai.",
-    "3-5-7": "Tâm linh: nhạy trải nghiệm sâu; cần neo kiểm chứng thực tế.",
-    "3-6-9": "Trí tuệ: xử lý khái niệm tốt; tránh ở trong đầu quá lâu.",
-    "2-5-8": "Cân bằng cảm xúc: giữ độ mềm dẻo khi giao tiếp.",
-    "1-4-7": "Thực tế: ưu tiên tính khả thi và kết quả nhìn thấy.",
-    "1-2-3": "Kế hoạch: thích dựng trình tự; tránh trì hoãn chờ hoàn hảo.",
-    "7-8-9": "Hoạt động: nhịp làm việc cao, dễ bứt phá.",
-    "2-4-6": "Nhạy bén: quan sát chi tiết và đọc phản ứng nhanh."
-  },
-  missingArrows: {
-    "1-5-9": "Trống 1-5-9: dễ chần chừ; chia nhỏ bước làm và khóa lịch.",
-    "3-5-7": "Trống 3-5-7: hoài nghi; kiểm chứng qua thử nghiệm nhỏ.",
-    "3-6-9": "Trống 3-6-9: dễ quên chi tiết; dùng checklist & lịch nhắc.",
-    "2-5-8": "Trống 2-5-8: nhạy tác động; tách phản hồi việc khỏi bản thân.",
-    "1-4-7": "Trống 1-4-7: thiếu trật tự cố định; tạo khung giờ tối thiểu.",
-    "1-2-3": "Trống 1-2-3: thiếu kế hoạch dài; phác đầu ra 5–10 phút.",
-    "7-8-9": "Trống 7-8-9: chậm kích hoạt; đặt mốc báo cáo định kỳ."
-  }
+const DEBT_HINT = {
+  1: "Thiếu 1: tập tự quyết & nói rõ quan điểm.",
+  2: "Thiếu 2: rèn lắng nghe & phối hợp.",
+  3: "Thiếu 3: luyện diễn đạt & đóng gói ý tưởng.",
+  4: "Thiếu 4: giữ checklist & kỷ luật thời gian.",
+  5: "Thiếu 5: chủ động mở góc nhìn mới.",
+  6: "Thiếu 6: giữ ranh giới trách nhiệm & hậu mãi.",
+  7: "Thiếu 7: dành thời gian kiểm chứng độc lập.",
+  8: "Thiếu 8: học đọc số liệu dòng tiền & đàm phán.",
+  9: "Thiếu 9: nhìn bài toán rộng hơn lợi trước mắt."
 };
 
-let latestSummary = "";
+function classifyCareer(raw) {
+  const s = (raw || "").toLowerCase().trim();
+  if (!s) return null;
+  if (/nông|cây|phân|trồng|vật tư/.test(s)) return { label: "Nông nghiệp & Vật tư", tip: "Canh độ trễ mùa vụ, siết bán chịu và giữ đệm tồn kho." };
+  if (/đầu tư|tài chính|chứng|crypto|bds|vốn/.test(s)) return { label: "Đầu tư & Tài chính", tip: "Ưu tiên thanh khoản & kỷ luật vị thế hơn dự đoán 1 nhịp." };
+  if (/kinh doanh|bán|sales|phân phối|đại lý/.test(s)) return { label: "Kinh doanh & Phân phối", tip: "Đo biên lợi nhuận ròng sau chiết khấu, tránh chạy doanh số rỗng." };
+  if (/quản lý|điều hành|giám đốc|ceo|founder/.test(s)) return { label: "Quản lý & Điều hành", tip: "Phân quyền rõ, tránh nghẽn cổ chai ở quyết định nhỏ." };
+  return { label: raw, tip: "Gắn mục tiêu nghề nghiệp với 1 chỉ số đo được theo tháng." };
+}
+
+function buildSvg3x3(chart) {
+  const pos = { 3:[60,55], 6:[150,55], 9:[240,55], 2:[60,135], 5:[150,135], 8:[240,135], 1:[60,215], 4:[150,215], 7:[240,215] };
+  const lines = chart.present.map((a) => {
+    const [x1,y1] = pos[a.cells[0]], [x2,y2] = pos[a.cells[2]];
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6fb3b8" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  }).join("");
+  const nodes = Object.entries(pos).map(([n,[x,y]]) => {
+    const c = chart.counts[n];
+    return `<rect x="${x-38}" y="${y-32}" width="76" height="64" rx="12" fill="#161922" stroke="${c?"rgba(216,185,138,.55)":"rgba(255,255,255,.08)"}" />
+      <text x="${x}" y="${y-6}" text-anchor="middle" fill="#eef1f6" font-size="18" font-weight="700">${n}</text>
+      <text x="${x}" y="${y+18}" text-anchor="middle" fill="${c?"#d8b98a":"#6c7585"}" font-size="12">${c?"×".repeat(c):"—"}</text>`;
+  }).join("");
+  return `<div class="svg-wrap"><svg viewBox="0 0 300 270">${lines}${nodes}</svg></div>`;
+}
+
+function buildSvgPyramid(pinnacles) {
+  const pts = [
+    { x:70, y:165, p:pinnacles[0] },
+    { x:230, y:165, p:pinnacles[1] },
+    { x:150, y:105, p:pinnacles[2] },
+    { x:295, y:55,  p:pinnacles[3] }
+  ];
+  return `<div class="svg-wrap"><svg viewBox="0 0 365 215">
+    <line x1="70" y1="165" x2="150" y2="105" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+    <line x1="230" y1="165" x2="150" y2="105" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+    <line x1="150" y1="105" x2="295" y2="55" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+    ${pts.map(({x,y,p}) => `
+      <circle cx="${x}" cy="${y}" r="26" fill="${p.now?"#d8b98a":"#161922"}" stroke="#d8b98a" stroke-width="2"/>
+      <text x="${x}" y="${y+5}" text-anchor="middle" fill="${p.now?"#0f1116":"#d8b98a"}" font-size="15" font-weight="700">${p.val}</text>
+      <text x="${x}" y="${y+40}" text-anchor="middle" fill="#97a1b3" font-size="10">Đ${p.idx} · ${p.range}</text>
+    `).join("")}
+  </svg></div>`;
+}
+
+let latestSummary = "", currentData = null;
 
 function render(profile) {
   const [y, m, d] = profile.dob.split("-").map(Number);
@@ -356,148 +315,117 @@ function render(profile) {
   const chart = calcBirthChart(y, m, d);
   const cycles = calcCycles(y, m, d, ry, rm, rd);
   const curWin = cycles.active;
-
   const wf = WORK_FINANCE[ruling.value] || WORK_FINANCE[ruling.base];
   const dd = PY_DO_DONT[cycles.personalYear];
-  const curPin = pinnacles.find((p) => p.now);
-  const cKey = classifyCareer(profile.career);
-  const cBase = cKey ? CAREER_BASE[cKey] : null;
-  const cTilt = CAREER_PY_TILT[cycles.personalYear];
+  const careerInfo = classifyCareer(profile.career);
+  const curPin = pinnacles.find((p) => p.now) || pinnacles[0];
 
-  const sections = [];
-  if (KB.ruling[ruling.value]) sections.push({ ref: `Số chủ đạo ${ruling.display}`, text: KB.ruling[ruling.value] });
-  if (curPin) sections.push({ ref: `Đỉnh cao hiện tại · Đỉnh ${curPin.idx} (${curPin.range})`, text: `Số ${curPin.val}: ${KB.pinnacle[curPin.val] || ""}` });
-  chart.present.forEach((a) => { if (KB.arrows[a.id]) sections.push({ ref: `Mũi tên có · ${a.name} (${a.id})`, text: KB.arrows[a.id] }); });
-  chart.missing.forEach((a) => { if (KB.missingArrows[a.id]) sections.push({ ref: `Mũi tên trống · ${a.id}`, text: KB.missingArrows[a.id] }); });
-
-  const layout = [3, 6, 9, 2, 5, 8, 1, 4, 7];
+  currentData = { profile, ruling, curWin, wf, dd, careerInfo, curPin, cycles };
 
   latestSummary = [
-    `Hồ sơ: ${profile.name || "Chưa đặt tên"} (${profile.dob}) | Nghề: ${profile.career || "Chưa nhập"} | Ngày coi quẻ: ${profile.refDate}`,
-    `Số chủ đạo: ${ruling.display} | Năm cá nhân: ${cycles.personalYear} (${curWin.matched}, ${curWin.months}T: ${curWin.startDate} → ${curWin.endDate})`,
-    cBase ? `Theo nghề (${profile.career} · ${cBase.label}): ${cBase.focus} Bẫy cần tránh: ${cBase.trap} ${cTilt}` : "",
-    wf ? `Công việc & Tài chính: ${wf.role} | Dòng tiền: ${wf.money} | Chốt chặn: ${wf.guard}` : "",
-    dd ? `Nên làm: ${dd.do.join("; ")} | Nên tránh: ${dd.dont.join("; ")}` : "",
-    ...sections.map((s) => `[${s.ref}] ${s.text}`)
-  ].filter(Boolean).join("\n\n");
+    `${profile.name || "Hồ sơ"} (${profile.dob}) · Coi quẻ ${profile.refDate}`,
+    `Số chủ đạo ${ruling.display} · Năm cá nhân ${cycles.personalYear} (${curWin.months}T: ${curWin.startDate} → ${curWin.endDate})`,
+    wf ? `Công việc/Tài chính: ${wf.headline} — ${wf.guard}` : "",
+    careerInfo ? `Nghề (${careerInfo.label}): ${careerInfo.tip}` : "",
+    dd ? `Nên làm: ${dd.do.join("; ")} | Nên tránh: ${dd.dont.join("; ")}` : ""
+  ].filter(Boolean).join("\n");
 
-  $("#out").innerHTML = `
+  $("#tab-overview").innerHTML = `
     <div class="card">
-      <div class="kpis">
-        <div class="kpi"><b>${ruling.display}</b><span>Số chủ đạo</span></div>
-        <div class="kpi">
-          <b>${cycles.personalYear}</b>
-          <span>Năm cá nhân (${curWin.months}T)</span>
-          <small>${curWin.startDate} → ${curWin.endDate}</small>
+      <div class="hero">
+        <div class="kpis">
+          <div class="kpi"><b>${ruling.display}</b><span>Số chủ đạo</span><small>Đỉnh ${curPin.idx}: ${curPin.val}</small></div>
+          <div class="kpi"><b>${cycles.personalYear}</b><span>Năm cá nhân (${curWin.months}T)</span><small>${curWin.startDate} → ${curWin.endDate}</small></div>
+          <div class="kpi"><b>${cycles.personalMonth}</b><span>Tháng cá nhân</span><small>${curWin.matched}</small></div>
+          <div class="kpi"><b>${cycles.personalDay}</b><span>Ngày cá nhân</span><small>Co-view ${ry}</small></div>
         </div>
-        <div class="kpi"><b>${cycles.calendarPy}</b><span>PY dương lịch (${ry})</span><small>${curWin.matched}</small></div>
-        <div class="kpi"><b>${cycles.personalMonth}</b><span>Tháng cá nhân</span></div>
-        <div class="kpi"><b>${cycles.personalDay}</b><span>Ngày cá nhân</span></div>
+        <div class="diag">
+          <div class="tag-top">Chân dung đan chéo</div>
+          <div class="headline">${wf ? wf.headline : "Cấu trúc nền"}</div>
+          <div class="pair">${dd ? dd.summary : ""}</div>
+          <div class="pair" style="color:var(--accent)">${careerInfo ? `${careerInfo.label}: ${careerInfo.tip}` : "Nhập nghề nghiệp để cá nhân hóa dòng tiền."}</div>
+        </div>
       </div>
     </div>
 
-    ${cBase ? `
-    <div class="card">
-      <div class="meta">
-        <strong>Lời khuyên theo Nghề nghiệp: ${profile.career}</strong>
-        <span class="sub" style="margin:0">Nhóm ${cBase.label} × Năm ${cycles.personalYear}</span>
-      </div>
-      <div class="section">
-        <div class="ref">Trọng tâm nghề</div><p>${cBase.focus}</p>
-        <div class="ref" style="margin-top:10px">Bẫy dễ vướng</div><p>${cBase.trap}</p>
-        <div class="ref" style="margin-top:10px">Áp dụng cho chu kỳ hiện tại</div><p>${cTilt}</p>
-      </div>
+    ${wf ? `<div class="card">
+      <strong>Công việc & Tài chính (${ruling.display})</strong>
+      <div class="section"><div class="ref">Vai trò</div><p>${wf.role}</p><div class="ref" style="margin-top:8px">Dòng tiền</div><p>${wf.money}</p><div class="ref" style="margin-top:8px">Chốt chặn</div><p>${wf.guard}</p></div>
     </div>` : ""}
 
-    ${wf ? `
-    <div class="card">
-      <strong>Lời khuyên Công việc & Tài chính (theo Số chủ đạo ${ruling.display})</strong>
-      <div class="section">
-        <div class="ref">Vai trò & Đòn bẩy</div><p>${wf.role}</p>
-        <div class="ref" style="margin-top:10px">Dòng tiền & Quyết định</div><p>${wf.money}</p>
-        <div class="ref" style="margin-top:10px">Chốt chặn rủi ro</div><p>${wf.guard}</p>
+    ${dd ? `<div class="card">
+      <strong>Năm cá nhân ${cycles.personalYear} · Nên làm & Nên tránh</strong>
+      <div class="two" style="margin-top:10px">
+        <div class="box do"><h3>Nên làm</h3><ul>${dd.do.map((x)=>`<li>${x}</li>`).join("")}</ul></div>
+        <div class="box dont"><h3>Nên tránh</h3><ul>${dd.dont.map((x)=>`<li>${x}</li>`).join("")}</ul></div>
       </div>
     </div>` : ""}
+  `;
 
-    ${dd ? `
+  $("#tab-map").innerHTML = `
     <div class="card">
-      <div class="meta">
-        <strong>Năm cá nhân ${cycles.personalYear} · Nên làm & Nên tránh</strong>
-        <span class="sub" style="margin:0">${curWin.months} tháng (${curWin.startDate} → ${curWin.endDate})</span>
-      </div>
-      <div class="lead">${dd.summary}</div>
-      <div class="two-col">
-        <div class="box do"><h3>Nên làm</h3><ul>${dd.do.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-        <div class="box dont"><h3>Nên tránh</h3><ul>${dd.dont.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-      </div>
-    </div>` : ""}
-
-    <div class="card">
-      <strong>4 Đỉnh cao cuộc đời (Pinnacles)</strong>
-      <div class="pinnacles">
-        ${pinnacles.map((p) => `
-          <div class="pin ${p.now ? "now" : ""}">
-            <div>Đỉnh ${p.idx}: <b>${p.val}</b></div>
-            <div class="age">${p.range}${p.now ? " · Hiện tại" : ""}</div>
-            <div class="desc">${KB.pinnacle[p.val] || ""}</div>
-          </div>
-        `).join("")}
-      </div>
-    </div>
-
-    <div class="card">
-      <strong>Biểu đồ ngày sinh (3×3)</strong>
-      <div class="grid3" style="margin-top:10px">
-        ${layout.map((n) => `<div class="cell"><div class="n">${n}</div><div class="c">${chart.counts[n] ? "×".repeat(chart.counts[n]) : "—"}</div></div>`).join("")}
+      <div class="two">
+        <div><strong>Biểu đồ 3×3 & Mũi tên</strong><div style="margin-top:8px">${buildSvg3x3(chart)}</div></div>
+        <div><strong>Kim tự tháp 4 Đỉnh cao</strong><div style="margin-top:8px">${buildSvgPyramid(pinnacles)}</div></div>
       </div>
       <div class="tags">
-        ${chart.present.map((a) => `<span class="tag ok">Có: ${a.name} (${a.id})</span>`).join("")}
-        ${chart.missing.map((a) => `<span class="tag miss">Trống: ${a.id}</span>`).join("")}
+        ${chart.present.map((a)=>`<span class="tag ok">Có: ${a.name} (${a.id})</span>`).join("")}
+        ${chart.missing.map((a)=>`<span class="tag miss">Trống: ${a.id}</span>`).join("")}
+        ${chart.missingNums.map((n)=>`<span class="tag debt">${DEBT_HINT[n]}</span>`).join("")}
+      </div>
+      <div class="pinnacles">
+        ${pinnacles.map((p)=>`<div class="pin ${p.now?"now":""}"><div>Đỉnh ${p.idx}: <b>${p.val}</b></div><div class="age">${p.range}${p.now?" · Hiện tại":""}</div><div class="desc">Chặng ${p.idx} tập trung kiểm chứng & phân bổ nguồn lực.</div></div>`).join("")}
+      </div>
+    </div>
+  `;
+
+  $("#tab-plan").innerHTML = `
+    <div class="card">
+      <strong>Lộ trình 12 tháng tới (từ ${profile.refDate})</strong>
+      <div class="months">
+        ${cycles.next12.map((x)=>`<div class="m-tile ${x.now?"now":""}"><div class="m">${x.label}</div><b>PY ${x.py}</b><div class="n">Tháng ${x.pm}</div></div>`).join("")}
       </div>
     </div>
 
     <div class="card">
-      <strong>Chu kỳ 9 năm (neo theo ngày coi quẻ ${ry})</strong>
-      <div class="cycle">
-        ${cycles.years.map((x) => `
-          <div class="yr ${x.now ? "now" : ""}">
-            <div>${x.yr}</div>
-            <b>${x.val}</b>
-            <small>${x.win.months}t · ${x.win.start}</small>
-          </div>
-        `).join("")}
+      <strong>So khớp 2 hồ sơ (đối tác / cộng sự)</strong>
+      <div class="row" style="margin-top:10px">
+        <label>Ngày sinh người B<input id="dobB" type="date" value="1994-08-12" /></label>
+        <button id="cmpBtn" type="button">So khớp</button>
       </div>
+      <div id="cmpOut" style="margin-top:12px"></div>
     </div>
 
     <div class="card">
-      <strong>Bảng mốc thời gian Năm cá nhân (10/13 tháng)</strong>
+      <strong>Bảng mốc Năm cá nhân (10/13 tháng)</strong>
       <table>
-        <thead>
-          <tr><th>Năm số</th><th>Ngày bắt đầu</th><th>Ngày kết thúc</th><th>Kéo dài trong</th></tr>
-        </thead>
+        <thead><tr><th>Năm</th><th>Bắt đầu</th><th>Kết thúc</th><th>Độ dài</th></tr></thead>
         <tbody>
-          ${Object.entries(PY_SCHEDULE).map(([num, s]) => {
-            const n = Number(num);
-            const isNow = n === cycles.personalYear;
-            return `<tr class="${isNow ? "now" : ""}">
-              <td>Năm ${n}${isNow ? " (Hiện tại)" : ""}</td>
-              <td>${s.label}</td>
-              <td>${s.endLabel}</td>
-              <td>${s.months} tháng</td>
-            </tr>`;
-          }).join("")}
+          ${Object.entries(PY_SCHEDULE).map(([k,s])=>`<tr class="${Number(k)===cycles.personalYear?"now":""}"><td>Năm ${k}</td><td>${s.label}</td><td>${s.endLabel}</td><td>${s.months} tháng</td></tr>`).join("")}
         </tbody>
       </table>
     </div>
-
-    <div class="card">
-      <strong>Căn cứ cấu trúc & mũi tên</strong>
-      ${sections.map((s) => `<div class="section"><div class="ref">${s.ref}</div><p>${s.text}</p></div>`).join("")}
-    </div>
   `;
+
+  $("#cmpBtn").onclick = () => {
+    const b = ($("#dobB").value || "1994-08-12").split("-").map(Number);
+    const rB = calcRulingNumber(b[0], b[1], b[2]);
+    const diff = Math.abs(ruling.base - rB.base);
+    const score = Math.max(45, 95 - diff * 8);
+    const note = diff <= 1 ? "Khớp nhịp cao — dễ thống nhất cách ra quyết định." : diff <= 3 ? "Bù trừ tốt nếu chia rõ vai trò vận hành vs. chiến lược." : "Dễ lệch pha — cần hợp đồng & KPI cứng từ đầu.";
+    $("#cmpOut").innerHTML = `<div class="box"><div class="score">${score}/100</div><div class="sub">Chủ đạo ${ruling.display} × ${rB.display}</div><p style="margin:8px 0 0">${note}</p></div>`;
+  };
 }
 
-const STORAGE_KEY = "pythagoras_profiles_v1";
+document.querySelectorAll(".tab").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    btn.classList.add("active");
+    ["overview","map","plan"].forEach((k) => $(`#tab-${k}`).classList.toggle("hide", k !== btn.dataset.tab));
+  };
+});
+
+const STORAGE_KEY = "pythagoras_profiles_v2";
 const loadProfiles = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 function saveProfile(p) {
   const list = [p, ...loadProfiles().filter((x) => !(x.dob === p.dob && x.name === p.name && x.career === p.career))].slice(0, 12);
@@ -506,39 +434,54 @@ function saveProfile(p) {
 }
 function renderHistory() {
   const list = loadProfiles();
-  $("#history").innerHTML = list.map((p, i) => `<button class="chip" data-i="${i}" type="button">${p.name || p.dob}${p.career ? ` · ${p.career}` : ""}</button>`).join("");
+  $("#history").innerHTML = list.map((p, i) => `<button class="chip" data-i="${i}" type="button">${p.name || p.dob}${p.career?` · ${p.career}`:""}</button>`).join("");
   document.querySelectorAll(".chip").forEach((el) => {
     el.onclick = () => {
       const p = list[Number(el.dataset.i)];
-      $("#name").value = p.name || "";
-      $("#career").value = p.career || "";
-      $("#dob").value = p.dob;
+      $("#name").value = p.name || ""; $("#career").value = p.career || ""; $("#dob").value = p.dob;
       run(false);
     };
   });
 }
-
 function run(persist = true) {
-  const profile = {
-    name: $("#name").value.trim(),
-    career: $("#career").value.trim(),
-    dob: $("#dob").value,
-    refDate: $("#refDate").value || new Date().toISOString().slice(0, 10)
-  };
-  if (!profile.dob) return;
-  render(profile);
-  if (persist) saveProfile(profile);
+  const p = { name: $("#name").value.trim(), career: $("#career").value.trim(), dob: $("#dob").value, refDate: $("#refDate").value || new Date().toISOString().slice(0,10) };
+  if (!p.dob) return;
+  render(p);
+  if (persist) saveProfile(p);
 }
 
-$("#refDate").value = new Date().toISOString().slice(0, 10);
+$("#refDate").value = new Date().toISOString().slice(0,10);
 $("#calcBtn").onclick = () => run(true);
 $("#copyBtn").onclick = async () => {
   if (!latestSummary) return;
-  try {
-    await navigator.clipboard.writeText(latestSummary);
-    $("#copyBtn").textContent = "Đã copy";
-    setTimeout(() => ($("#copyBtn").textContent = "Copy tóm tắt"), 1500);
-  } catch {}
+  try { await navigator.clipboard.writeText(latestSummary); $("#copyBtn").textContent = "Đã copy"; setTimeout(()=>$("#copyBtn").textContent="Copy tóm tắt",1500); } catch {}
+};
+$("#cardBtn").onclick = () => {
+  if (!currentData) return;
+  const c = document.createElement("canvas"); c.width = 720; c.height = 900;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#0f1116"; ctx.fillRect(0,0,720,900);
+  ctx.fillStyle = "#161922"; ctx.fillRect(36,36,648,828);
+  ctx.fillStyle = "#d8b98a"; ctx.font = "700 22px system-ui"; ctx.fillText("PYTHAGORAS v2 · CHẨN ĐOÁN", 70, 96);
+  ctx.fillStyle = "#eef1f6"; ctx.font = "600 34px system-ui"; ctx.fillText(currentData.profile.name || currentData.profile.dob, 70, 154);
+  ctx.fillStyle = "#97a1b3"; ctx.font = "400 20px system-ui"; ctx.fillText(`Sinh ${currentData.profile.dob} · Coi quẻ ${currentData.profile.refDate}`, 70, 192);
+  ctx.fillStyle = "#d8b98a"; ctx.font = "700 54px system-ui"; ctx.fillText(`${currentData.ruling.display}`, 70, 290);
+  ctx.fillStyle = "#97a1b3"; ctx.font = "500 18px system-ui"; ctx.fillText("Số chủ đạo", 70, 324);
+  ctx.fillStyle = "#eef1f6"; ctx.font = "700 54px system-ui"; ctx.fillText(`PY ${currentData.cycles.personalYear}`, 340, 290);
+  ctx.fillStyle = "#97a1b3"; ctx.font = "500 18px system-ui"; ctx.fillText(`${currentData.curWin.months}T · ${currentData.curWin.startDate} → ${currentData.curWin.endDate}`, 340, 324);
+  ctx.fillStyle = "#dce2ec"; ctx.font = "500 22px system-ui";
+  const wrapText = (txt, x, y, maxW, lh) => {
+    const words = (txt || "").split(" "); let line = "";
+    for (const w of words) {
+      const test = line + w + " ";
+      if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); line = w + " "; y += lh; } else line = test;
+    }
+    if (line) ctx.fillText(line, x, y);
+  };
+  wrapText(currentData.wf?.headline || "", 70, 420, 580, 32);
+  wrapText(currentData.dd?.summary || "", 70, 490, 580, 32);
+  if (currentData.careerInfo) wrapText(`${currentData.careerInfo.label}: ${currentData.careerInfo.tip}`, 70, 610, 580, 32);
+  const a = document.createElement("a"); a.download = "pythagoras-card.png"; a.href = c.toDataURL("image/png"); a.click();
 };
 renderHistory();
 run(false);
